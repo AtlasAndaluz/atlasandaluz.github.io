@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andalucía trabaja a trozos: medio año menos de trabajo por cada diez</title>
+<meta name="description" content="Desde su primer empleo, un andaluz ha trabajado el 66,9 % del tiempo y un español el 72,1 %. No es por el campo: la brecha está dentro de cada sector. Mapa de contratos por asalariado por cuadrículas de 1 km.">
+<meta property="og:title" content="Andalucía trabaja a trozos, y no en todas partes igual">
+<meta property="og:description" content="Vidas laborales (MCVL 2025) frente a España, por sector y por provincia; contratos por asalariado por municipio y años cotizados de los jubilados. Atlas Andaluz, observatorio no oficial.">
+<meta property="og:image" content="https://atlasandaluz.github.io/vidas-laborales-2025/tarjeta.png"><meta property="og:url" content="https://atlasandaluz.github.io/vidas-laborales-2025/"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://atlasandaluz.github.io/vidas-laborales-2025/tarjeta.png"><meta name="twitter:site" content="@AtlasAndaluz">
+<link rel="icon" href="../avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fc3cf);--card:light-dark(#ffffff,#0c3242);--acc:#ff2e7e;--bar:light-dark(#06222e,#dff1f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 48px}
+h1,h2{font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:24px;margin-top:36px}
+.lead{font-size:18px;max-width:68ch;color:var(--soft)}
+figure{margin:20px 0;background:#fff;border-radius:6px;overflow:hidden}figure img{width:100%;display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:22px 0}
+.kpis div{background:var(--card);padding:16px 18px;border-radius:6px}
+.kpis b{display:block;font:700 38px/1.1 "Space Grotesk",sans-serif}.kpis span{font-size:14px;color:var(--soft)}
+.row{display:grid;grid-template-columns:9.5em 1fr;gap:6px 12px;align-items:center;margin:8px 0;font-size:15px}
+.trk{position:relative;height:30px}.b{position:absolute;left:0;height:13px;border-radius:0 4px 4px 0}
+.b.o{top:0;background:var(--soft);opacity:.45}.b.n{top:15px;background:var(--acc)}
+.trk i{position:absolute;font-style:normal;font-size:12.5px;left:calc(var(--w) + 6px)}
+.trk i.o{top:-2px}.trk i.n{top:13px;font-weight:600}
+.legend{font-size:13px;color:var(--soft)}.legend em{display:inline-block;width:12px;height:10px;margin:0 4px 0 12px;font-style:normal}
+p,li{max-width:70ch}small,.src{font-size:13.5px;color:var(--soft)}
+.mapa-i{background:#F7F8F9;color:#0D2430;border-radius:6px;padding:12px;margin:16px 0}
+.mapa-i input{width:100%;max-width:360px;font:15px Inter,system-ui,sans-serif;padding:8px 10px;border:1px solid #B8C6CD;border-radius:5px;background:#fff;color:#0D2430}
+.zoom{display:flex;gap:6px;margin-top:8px}.zoom button{font:600 15px Inter,system-ui,sans-serif;min-width:38px;height:34px;padding:0 10px;border:1px solid #B8C6CD;border-radius:5px;background:#fff;color:#0D2430;cursor:pointer}
+.lienzo{position:relative;width:100%;aspect-ratio:519/300;margin-top:10px;touch-action:pan-y}
+.lienzo canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.leyenda-i{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:#4A606D;margin-top:6px}
+.leyenda-i span{display:inline-flex;align-items:center;gap:4px}.leyenda-i i{width:14px;height:10px;display:inline-block}
+.ficha{margin-top:10px;background:#fff;border-left:4px solid #E5A93B;padding:10px 12px;font-size:15px;min-height:3.2em;border-radius:0 5px 5px 0}
+.ficha b{font-weight:600}.ficha small{color:#4A606D;font-size:13px}
+
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:13.5px;margin:12px 0;width:100%}th,td{padding:6px 5px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--soft) 30%,transparent)}th:first-child,td:first-child{text-align:left}
+tr.d td{font-weight:600}
+.serie{font:600 14px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+dl.glos dt{font-weight:600;margin-top:10px}dl.glos dd{margin:2px 0 0;max-width:70ch}
+</style></head><body><main>
+<p class="serie">Empleo #1</p>
+<h1>Andalucía trabaja a trozos, y no en todas partes igual</h1>
+<p class="lead">Desde su primer empleo, quien vive en Andalucía ha pasado trabajando el 66,9 % del tiempo; en el conjunto de España, el 72,1 %. Son unos seis meses menos por cada diez años de vida laboral, en todas las generaciones. No se debe a que Andalucía trabaje más en el campo: la diferencia está dentro de cada sector, y viene de empleos más cortos, más encadenados y con más paro entre medias. Cada provincia tiene su forma de hueco, y acaba en la pensión.</p>
+<div class="kpis">
+<div><b>66,9 % / 72,1 %</b><span>del tiempo desde la primera alta trabajando, Andalucía / España (nacidos en 1960-1999)</span></div>
+<div><b>0,3 de 5,2</b><span>puntos de diferencia que explica el reparto por sectores; el resto está dentro de cada sector</span></div>
+<div><b>36 / 30</b><span>episodios de cotización en la vida laboral, Andalucía / España</span></div>
+<div><b>48 % / 56 %</b><span>de los jubilados de 2025 con 35 años o más cotizados, Andalucía / España</span></div>
+</div>
+<figure><img src="mapa.png" alt="Mapa de Andalucía en cuadrículas de 1 km² con los contratos firmados en 2025 por asalariado que trabaja en cada municipio. Tonos teja oscuros en el olivar de Jaén, el norte de la provincia, el poniente granadino y la costa de Huelva; verdes en Almería, la Costa del Sol, las capitales y el área de Sevilla."></figure>
+
+<h2>Busca tu municipio</h2>
+<p>Toca una cuadrícula (o pasa el ratón) para ver cuántos contratos se firmaron en 2025 en su municipio por cada asalariado que trabaja en él, y qué parte fueron temporales. Escribe tu municipio para acercar el mapa; con + y − amplías y, ampliado, puedes arrastrarlo.</p>
+<div class="mapa-i">
+<input id="busca" list="lista-mun" placeholder="Escribe un municipio…" autocomplete="off" aria-label="Buscar municipio">
+<datalist id="lista-mun"></datalist>
+<div class="zoom"><button id="z-mas" aria-label="Acercar">+</button><button id="z-menos" aria-label="Alejar">−</button><button id="z-todo">Toda Andalucía</button></div>
+<div class="lienzo"><canvas id="cv" aria-label="Mapa interactivo de Andalucía por cuadrículas de 1 km con los contratos de 2025 por asalariado de cada municipio"></canvas></div>
+<div class="leyenda-i" id="ley"></div>
+<div class="ficha" id="ficha">Toca o pasa el ratón por el mapa.</div>
+</div>
+<p class="src">Todas las cuadrículas de un municipio llevan el mismo dato, el del municipio. Los contratos se cuentan donde está el centro de trabajo y los asalariados (afiliados menos autónomos), donde trabajan; en municipios pequeños unas pocas empresas de temporada mueven mucho el cociente. Un valor por encima de 1 indica que se firmaron más contratos que asalariados hay de media.</p>
+
+<h2>1. Medio año menos de trabajo por cada diez</h2>
+<p>La Muestra Continua de Vidas Laborales sigue la vida laboral completa de una muestra de personas con relación con la Seguridad Social en 2025. La densidad de cotización mide qué parte del tiempo transcurrido desde la primera alta se ha cotizado: en Andalucía, el 76,3 %; en España, el 79,4 %. Pero ese tiempo incluye los periodos cobrando paro, que en Andalucía son el 12,4 % de lo cotizado y en España el 9,2 %. Descontándolos, el tiempo trabajado es el 66,9 % en Andalucía y el 72,1 % en España: 5,2 puntos menos, unos seis meses por cada diez años. La diferencia es parecida en todas las generaciones; las nacidas desde 1984 tienen menos tiempo trabajado en las dos, porque entraron con la crisis de 2008.</p>
+<div class="tw"><table><tr><th>Nacidos en</th><th>Cotizado (incluye paro), Andalucía</th><th>España</th><th>Trabajado (sin paro), Andalucía</th><th>España</th><th>Diferencia (puntos)</th></tr><tr><td>1960-1961</td><td>77,2 %</td><td>79,3 %</td><td>65,3 %</td><td>70,3 %</td><td>5,0</td></tr><tr><td>1970-1971</td><td>78,5 %</td><td>81,6 %</td><td>67,5 %</td><td>73,3 %</td><td>5,8</td></tr><tr><td>1980-1981</td><td>78,9 %</td><td>81,2 %</td><td>69,5 %</td><td>73,9 %</td><td>4,5</td></tr><tr><td>1986-1987</td><td>73,9 %</td><td>77,3 %</td><td>65,0 %</td><td>70,3 %</td><td>5,4</td></tr><tr><td>1990-1991</td><td>72,0 %</td><td>75,5 %</td><td>64,0 %</td><td>69,3 %</td><td>5,3</td></tr><tr><td>1994-1995</td><td>72,0 %</td><td>75,5 %</td><td>64,8 %</td><td>70,1 %</td><td>5,2</td></tr><tr><td>1998-1999</td><td>66,3 %</td><td>69,2 %</td><td>61,3 %</td><td>65,2 %</td><td>3,8</td></tr><tr class=d><td>Todos (1960-1999)</td><td>76,3 %</td><td>79,4 %</td><td>66,9 %</td><td>72,1 %</td><td>5,2</td></tr></table></div>
+
+<h2>2. No es el campo: la brecha está dentro de cada sector</h2>
+<p>Andalucía tiene más peso agrario (el 11,6 % de las personas tiene la agricultura como sector principal, frente al 4,7 % en España), pero eso no explica la diferencia. Si Andalucía tuviera el reparto por sectores de España, su tiempo trabajado pasaría del 66,9 % al 67,3 %: el sector explica 0,3 de los 5,2 puntos. La diferencia aparece en todos: 7,1 puntos en construcción, 5,2 en industria, 5,0 en otros servicios, 4,9 en comercio y hostelería, 3,6 en servicios públicos y 3,1 en agricultura.</p>
+<figure><img src="sectores.png" alt="Barras: tiempo trabajado desde la primera alta por sector principal, Andalucía frente a España. Industria 71,7 frente a 76,9 %; servicios públicos 69,2 frente a 72,8; otros servicios 67,6 frente a 72,6; comercio y hostelería 65,6 frente a 70,5; agricultura 65,3 frente a 68,4; construcción 62,8 frente a 69,9."></figure>
+<div class="tw"><table><tr><th>Sector principal de la vida laboral</th><th>Trabajado, Andalucía</th><th>España</th><th>Diferencia</th><th>Peso en Andalucía</th><th>Peso en España</th><th>Episodios, Andalucía</th><th>España</th></tr><tr><td>Industria</td><td>71,7 %</td><td>76,9 %</td><td>5,2</td><td>8,2 %</td><td>11,6 %</td><td>35,5</td><td>31,2</td></tr><tr><td>Servicios públicos</td><td>69,2 %</td><td>72,8 %</td><td>3,6</td><td>17,7 %</td><td>17,2 %</td><td>29,8</td><td>32,1</td></tr><tr><td>Otros servicios</td><td>67,6 %</td><td>72,6 %</td><td>5,0</td><td>25,8 %</td><td>31,4 %</td><td>30,0</td><td>27,1</td></tr><tr><td>Comercio y hostelería</td><td>65,6 %</td><td>70,5 %</td><td>4,9</td><td>27,8 %</td><td>26,9 %</td><td>31,1</td><td>27,7</td></tr><tr><td>Agricultura</td><td>65,3 %</td><td>68,4 %</td><td>3,0</td><td>11,6 %</td><td>4,7 %</td><td>59,0</td><td>49,0</td></tr><tr><td>Construcción</td><td>62,8 %</td><td>70,0 %</td><td>7,1</td><td>8,7 %</td><td>8,0 %</td><td>51,8</td><td>33,6</td></tr></table></div>
+
+<h2>3. Trabajo a trozos</h2>
+<p>La vida laboral andaluza tiene más cortes: 36 episodios de cotización (cada empleo y cada periodo cobrando paro es un episodio) frente a 30 en España, cada uno más corto, y el empleo más largo ocupa una parte menor del tiempo cotizado (38 % frente a 44 %). La jornada parcial, en cambio, pesa casi igual (24,5 % del tiempo cotizado por cuenta ajena frente a 23,2 %): el problema no es tanto trabajar menos horas como trabajar menos meses.</p>
+<div class="tw"><table><tr><th>Nacidos en 1960-1999</th><th>Andalucía</th><th>España</th></tr><tr><td>Episodios de cotización en la vida laboral</td><td>35,9</td><td>30,1</td></tr><tr><td>Episodios por año desde la primera alta</td><td>1,78</td><td>1,61</td></tr><tr><td>Duración media de cada episodio (años)</td><td>1,44</td><td>1,74</td></tr><tr><td>Empleo más largo, % del tiempo cotizado</td><td>38,1 %</td><td>43,6 %</td></tr><tr><td>Tiempo cotizado a jornada parcial</td><td>24,5 %</td><td>23,2 %</td></tr><tr><td>Parte del tiempo cotizado cobrando paro</td><td>12,4 %</td><td>9,2 %</td></tr><tr><td>Edad al cumplir el primer año cotizado</td><td>25,1</td><td>25,4</td></tr></table></div>
+
+<h2>4. Cada provincia tiene su forma de hueco</h2>
+<p>Cádiz y Huelva son las que menos tiempo trabajan (63 %), pero por razones distintas. Cádiz es la que más parte de su tiempo cotizado pasa cobrando paro (14,8 %); además tiene mucha jornada parcial (28,1 %), que no resta tiempo en este indicador pero sí horas y sueldo. Huelva tiene poca media jornada pero los episodios más cortos (1,2 años de media) y muchos al año, como corresponde a las campañas agrícolas. Jaén es la más fragmentada (2,2 episodios por año) por el olivar. Almería es la más continua: episodios largos y poca media jornada, como el trabajo del invernadero, que dura casi todo el año.</p>
+<figure><img src="provincias.png" alt="Barras: tiempo trabajado desde la primera alta por provincia. Almería 68,8 %, Málaga 68,4, Córdoba 68,3, Sevilla 67,8, Jaén 67,1, Granada 66,6, Huelva 63,1 y Cádiz 62,9; España, 72,1."></figure>
+<div class="tw"><table><tr><th>Provincia</th><th>Trabajado (sin paro)</th><th>Parte del cotizado en paro</th><th>Tiempo a jornada parcial</th><th>Episodios por año</th><th>Duración media (años)</th><th>Contratos por asalariado 2025</th></tr><tr><td>Almería</td><td>68,8 %</td><td>11,3 %</td><td>17,9 %</td><td>1,65</td><td>1,56</td><td>0,92</td></tr><tr><td>Málaga</td><td>68,5 %</td><td>11,2 %</td><td>28,2 %</td><td>1,56</td><td>1,49</td><td>0,96</td></tr><tr><td>Córdoba</td><td>68,3 %</td><td>12,9 %</td><td>23,2 %</td><td>1,84</td><td>1,54</td><td>1,23</td></tr><tr><td>Sevilla</td><td>67,8 %</td><td>12,3 %</td><td>25,7 %</td><td>1,74</td><td>1,48</td><td>1,03</td></tr><tr><td>Jaén</td><td>67,1 %</td><td>12,8 %</td><td>20,4 %</td><td>2,16</td><td>1,32</td><td>1,79</td></tr><tr><td>Granada</td><td>66,6 %</td><td>12,6 %</td><td>24,4 %</td><td>1,74</td><td>1,46</td><td>1,08</td></tr><tr class=d><td>Huelva</td><td>63,1 %</td><td>11,6 %</td><td>17,6 %</td><td>2,07</td><td>1,17</td><td>1,36</td></tr><tr class=d><td>Cádiz</td><td>62,9 %</td><td>14,8 %</td><td>28,1 %</td><td>1,89</td><td>1,33</td><td>1,06</td></tr></table></div>
+<p>Los contratos de 2025 dibujan lo mismo por municipio (mapa de arriba): en la provincia de Jaén se firmaron 1,79 contratos por cada asalariado que trabaja allí, en Huelva 1,36, en Córdoba 1,23, en Málaga 0,96 y en Almería 0,92 (Andalucía, 1,11). El campo pesa mucho en esa rotación: es el 55 % de los contratos firmados en la provincia de Jaén, el 44 % en Huelva, el 39 % en Córdoba y el 29 % en Almería (25 % en Andalucía). Los valores más altos están en el olivar (Baeza 2,66), la campiña sevillana (Brenes 2,36, Lebrija 2,34, Estepa 2,16) y la fresa de Huelva (Lepe 2,06, Cartaya 1,92, Almonte 1,91). Son municipios de más de 4.000 asalariados.</p>
+
+<h2>5. La reforma laboral redujo los contratos, no del todo los huecos</h2>
+<p>Desde la reforma de 2022 se firman menos contratos: 4,59 millones en Andalucía en 2021 y 3,23 millones en 2025 (−30 %). Los temporales bajaron del 93 % al 59 %. Pero buena parte del empleo de temporada se ha pasado a fijo discontinuo, que pasó de 51.000 contratos a 629.000. Es un contrato indefinido, pero entre campaña y campaña no hay trabajo ni sueldo. En Huelva ya es el 35 % de los contratos y en Almería el 31 %. Además, quien cotiza hoy arrastra los huecos de toda su vida laboral anterior, así que la MCVL tardará años en reflejar la reforma.</p>
+<div class="tw"><table><tr><th>Provincia</th><th>Contratos 2021</th><th>Contratos 2025</th><th>Variación</th><th>Temporales 2025</th><th>Fijos discontinuos 2021</th><th>Fijos discontinuos 2025</th><th>% fijos discontinuos 2025</th></tr><tr><td>Almería</td><td>337.324</td><td>247.586</td><td>-27 %</td><td>45,4 %</td><td>15.496</td><td>76.360</td><td>30,8 %</td></tr><tr><td>Cádiz</td><td>574.628</td><td>380.989</td><td>-34 %</td><td>66,7 %</td><td>5.595</td><td>44.015</td><td>11,6 %</td></tr><tr><td>Córdoba</td><td>508.206</td><td>316.079</td><td>-38 %</td><td>62,0 %</td><td>2.445</td><td>68.735</td><td>21,7 %</td></tr><tr><td>Granada</td><td>460.686</td><td>324.487</td><td>-30 %</td><td>61,8 %</td><td>5.171</td><td>56.844</td><td>17,5 %</td></tr><tr><td>Huelva</td><td>458.334</td><td>282.417</td><td>-38 %</td><td>52,6 %</td><td>6.884</td><td>98.687</td><td>34,9 %</td></tr><tr><td>Jaén</td><td>549.006</td><td>366.767</td><td>-33 %</td><td>63,2 %</td><td>2.905</td><td>99.738</td><td>27,2 %</td></tr><tr><td>Málaga</td><td>702.466</td><td>575.480</td><td>-18 %</td><td>53,5 %</td><td>6.847</td><td>81.807</td><td>14,2 %</td></tr><tr><td>Sevilla</td><td>997.855</td><td>732.715</td><td>-27 %</td><td>62,5 %</td><td>5.628</td><td>102.946</td><td>14,0 %</td></tr><tr class=d><td>Andalucía</td><td>4.588.505</td><td>3.226.520</td><td>-30 %</td><td>59,2 %</td><td>50.971</td><td>629.132</td><td>19,5 %</td></tr></table></div>
+
+<h2>6. Los huecos llegan a la pensión</h2>
+<p>Entre quienes cobraban una pensión de jubilación en 2025, el 47,8 % tenía 35 años o más cotizados en Andalucía, frente al 55,9 % en España; con menos de 20 años, el 28,1 % frente al 22,7 %. Son quienes cobraban pensión en 2025, no solo las jubilaciones nuevas, así que incluyen generaciones antiguas en las que muchas mujeres trabajaron poco tiempo con alta. En las mujeres, solo el 25,0 % llega a 35 años (33,2 % en España). Menos años cotizados se traducen en pensiones más bajas: con 15 años se cobra el 50 % de la base reguladora, y el 100 % exige 36 años y medio en 2026 y 37 desde 2027. Además, los huecos bajan la base reguladora. En el régimen general, los meses sin cotizar dentro del periodo de cálculo se rellenan con la base mínima (al 100 % los primeros 48 meses y al 50 % los siguientes); en el sistema especial agrario, no: para los periodos cotizados en él solo cuenta lo realmente cotizado (artículo 256.7 de la Ley General de la Seguridad Social). Es un golpe añadido para las provincias con más afiliados agrarios. Dos matices: la integración de lagunas mejora la base, no suma años cotizados; y desde 2023, mientras la brecha de género de las pensiones supere el 5 %, a las mujeres asalariadas (y a algunos padres) se les rellenan al 100 % los meses 49 a 60 y al 80 % los meses 61 a 84 (disposición transitoria 41.ª). Los autónomos solo tienen una integración limitada a los seis meses siguientes al fin de la prestación por cese de actividad (artículo 322).</p>
+<figure><img src="pensiones.png" alt="Barras: jubilados de 2025 con 35 años o más cotizados. Hombres: Andalucía 63 %, España 72 %. Mujeres: 25 % y 33 %. Total: 48 % y 56 %."></figure>
+<div class="tw"><table><tr><th>Años cotizados para la pensión</th><th>Hombres, Andalucía</th><th>España</th><th>Mujeres, Andalucía</th><th>España</th><th>Total, Andalucía</th><th>España</th></tr><tr><td>Menos de 20 años</td><td>20,1 %</td><td>14,5 %</td><td>39,9 %</td><td>34,2 %</td><td>28,1 %</td><td>22,7 %</td></tr><tr><td>De 20 a 24 años</td><td>2,3 %</td><td>2,1 %</td><td>12,2 %</td><td>11,1 %</td><td>6,3 %</td><td>5,8 %</td></tr><tr><td>De 25 a 29 años</td><td>4,5 %</td><td>3,6 %</td><td>11,9 %</td><td>10,8 %</td><td>7,5 %</td><td>6,6 %</td></tr><tr><td>De 30 a 34 años</td><td>9,9 %</td><td>7,8 %</td><td>11,0 %</td><td>10,6 %</td><td>10,4 %</td><td>9,0 %</td></tr><tr class=d><td>De 35 y más años</td><td>63,2 %</td><td>72,0 %</td><td>25,0 %</td><td>33,2 %</td><td>47,8 %</td><td>55,9 %</td></tr></table></div>
+
+<h2>Qué sugiere para la política pública</h2>
+<ul>
+<li>El paro registrado y la tasa de empleo no recogen bien este problema: hacen falta indicadores de continuidad (episodios por año, tiempo trabajado sobre tiempo disponible) por provincia y sector, y la MCVL los permite.</li>
+<li>Como la brecha está dentro de cada sector, las políticas que solo cambian la estructura productiva no bastan: importan la estacionalidad, la organización del trabajo en cada empresa y el tiempo entre empleo y empleo.</li>
+<li>Cádiz necesita sobre todo reducir el tiempo en paro; Huelva y Jaén, encadenar campañas (rotación entre cultivos, formación entre campañas); Málaga y Cádiz, la media jornada no buscada.</li>
+<li>Los fijos discontinuos de las provincias agrarias merecen seguimiento propio: cuántos meses trabajan de verdad al año.</li>
+<li>Son pistas, no causas probadas: los datos muestran dónde y cómo son los huecos, no cuánto aporta cada factor.</li>
+</ul>
+
+<h2>Cautelas</h2>
+<ul>
+<li><b>Quién está en la muestra.</b> Personas residentes en Andalucía (o en España) que tuvieron alguna relación con la Seguridad Social en 2025, nacidas entre 1960 y 1999. Quien nunca ha cotizado no entra. Quien se fue de Andalucía cuenta en su nueva comunidad, y quien llegó, en Andalucía con toda su vida laboral anterior.</li>
+<li><b>Tiempo trabajado.</b> Es una aproximación propia: densidad de cotización × (1 − parte del tiempo cotizado cobrando paro). Incluye otras cotizaciones que no son empleo ni paro (convenios especiales, prácticas), que son pocas. No mide horas.</li>
+<li><b>Desde la primera alta.</b> El tiempo se cuenta desde el primer empleo, así que no incluye los años de estudio ni el paro de quien busca su primer empleo.</li>
+<li><b>Contratos por asalariado.</b> Los contratos se registran en el municipio del centro de trabajo; los asalariados son los afiliados que trabajan en él (media de los doce meses de 2025) menos los autónomos, que no firman contratos. Una persona puede firmar varios contratos; un asalariado con un contrato antiguo no firma ninguno, y el llamamiento de un fijo discontinuo en cada campaña tampoco genera un contrato nuevo, así que donde hay muchos fijos discontinuos el indicador se queda corto. Es un indicador de rotación, no de personas.</li>
+<li><b>Jornada parcial.</b> La MCVL cuenta el tiempo cotizado en días, sin descontar la parcialidad: un día a media jornada cuenta como un día. Por eso la jornada parcial no explica el menor tiempo trabajado; sí rebaja horas, sueldo y bases de cotización.</li>
+<li><b>Indicadores medios.</b> El IECA calcula cada indicador para cada persona y luego hace la media. Por eso los episodios por año y la duración media no se pueden multiplicar entre sí para obtener la densidad.</li>
+<li><b>España incluye a Andalucía.</b> Frente al resto de España, el tiempo trabajado sería de un 73,2 % aproximadamente y la diferencia, de unos 6,3 puntos (cálculo propio a partir de las poblaciones de la muestra).</li>
+<li><b>Sectores.</b> Son grandes ramas (sector principal de la vida laboral). Dentro de cada una puede haber diferencias de especialización (turismo de costa frente a comercio urbano, industria agroalimentaria frente a otra) que el cálculo no separa.</li>
+<li><b>Funcionarios de mutualidades.</b> Los funcionarios que cotizan solo a MUFACE, ISFAS o MUGEJU no están en la muestra.</li>
+<li><b>Sector principal.</b> El que ocupa más tiempo de la vida laboral de cada persona, no el del empleo actual.</li>
+</ul>
+
+<h2>Glosario</h2>
+<dl class="glos">
+<dt>Muestra Continua de Vidas Laborales (MCVL)</dt><dd>Una muestra del 4 % de las personas relacionadas con la Seguridad Social, con toda su historia de altas, bajas, paro y pensiones. El IECA publica su explotación para Andalucía y España.</dd>
+<dt>Episodio de cotización</dt><dd>Cada periodo seguido cotizando: un empleo, o un periodo cobrando la prestación o el subsidio de paro.</dd>
+<dt>Densidad de cotización</dt><dd>Tiempo cotizado dividido entre el tiempo transcurrido desde la primera alta en la Seguridad Social.</dd>
+<dt>Fijo discontinuo</dt><dd>Contrato indefinido para trabajos de temporada o intermitentes: la persona es llamada cada campaña y entre una y otra no trabaja ni cobra sueldo (puede cobrar paro).</dd>
+<dt>Asalariado</dt><dd>Persona dada de alta en la Seguridad Social por trabajar para otro. Aquí, afiliados menos autónomos, media de los doce meses del año, en el municipio donde trabaja.</dd>
+<dt>Años cotizados para la pensión</dt><dd>Los que cuenta la Seguridad Social para calcular la pensión de jubilación, que crece con ellos: con 15 años se cobra el 50 % de la base reguladora y con 37 (desde 2027), el 100 %.</dd>
+<dt>Integración de lagunas</dt><dd>Al calcular la pensión, los meses sin cotizar del periodo de cálculo se rellenan con la base mínima. Mejora la base, no suma años. No se aplica a los periodos del sistema especial agrario por cuenta ajena, y en los autónomos es muy limitada.</dd>
+<dt>Cuadrícula de 1 km</dt><dd>Cada cuadrado del mapa es 1 km² con población. Toma el dato de su municipio.</dd>
+</dl>
+
+<h2>Cómo se ha hecho</h2>
+<p class="src">Vidas laborales: IECA, Muestra Continua de Vidas Laborales 2025, «Trayectorias profesionales» de los residentes en Andalucía y en España, total de la vida laboral, generaciones 1960-1999, publicada el 17/12/2026 (banco de datos BADEA, actividad 411; consultas de densidad 13879/13911, paro cotizado 13880/13913, por sector 14165/14232 y 14166/14233, por provincia 14385-14390, episodios 13872/13907, jubilados por años cotizados 13194/13203). Tiempo trabajado = densidad × (1 − tiempo cotizado en desempleo). El efecto del sector se calcula aplicando a las tasas de cada sector en Andalucía el peso de cada sector en España. Contratos: IECA (SIMA), contratos registrados por tipo de contrato y municipio 2021 y 2025 (consulta 37133). Asalariados: IECA (SIMA), afiliaciones a la Seguridad Social por municipio de trabajo, media de 2025, total menos el régimen de autónomos. Mapa: cada cuadrícula habitada de la malla de población de 1 km del IECA toma el valor de su municipio (en las cuadrículas partidas, el del primero). Contratos por sector: IECA (SIMA), consulta 37147. Pensión: Ley General de la Seguridad Social, texto consolidado en el BOE (artículos 197.4, 209.1.b, 210, 256.7 y 322, y disposiciones transitorias novena y cuadragésima primera). Elaboración propia.</p>
+<p class="src">Atlas Andaluz · observatorio no oficial. No representa al IECA ni a ninguna administración.</p>
+<p class="src"><a href="../">← Todas las notas de Atlas Andaluz</a></p></main>
+<script src="datos.js"></script>
+<script>(()=>{
+const D=DATOS,cv=document.getElementById('cv'),cx=cv.getContext('2d'),ficha=document.getElementById('ficha');
+const W=5190,H=3000,CORTES=[0.7,1,1.4,2,3.5],COL=['#1B6B7A','#76C7B7','#F1E2BC','#E5A93B','#C4633B','#6E2A16'],ETQ=['<0,7','0,7-1','1-1,4','1,4-2','2-3,5','3,5 o más'];
+const col=v=>v==null?'#B8C6CD':COL[CORTES.filter(c=>v>=c).length];
+const f=v=>v==null?'sin dato':v.toFixed(2).replace('.',',');
+const fp=v=>v==null?'sin dato':v.toFixed(1).replace('.',',')+' %';
+const fn=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+document.getElementById('ley').innerHTML=COL.map((c,i)=>`<span><i style="background:${c}"></i>${ETQ[i]}</span>`).join('')+'<span><i style="background:#B8C6CD"></i>sin dato</span>';
+const nombres=Object.keys(D.resumen).sort((a,b)=>a.localeCompare(b,'es'));
+document.getElementById('lista-mun').innerHTML=nombres.map(m=>`<option value="${m}">`).join('');
+const idx=new Map();D.celdas.forEach((c,i)=>{const k=Math.floor(c[0]/10)+','+Math.floor(c[1]/10);(idx.get(k)||idx.set(k,[]).get(k)).push(i)});
+let V={x:0,y:0,w:W,h:H},s=1,ox=0,oy=0,base=null,sel=-1,mun=null,dpr=1;
+const P=(x,y)=>[ox+(x-V.x)*s,oy+(V.y+V.h-y)*s];
+const anillos=(b,fn)=>{for(const k in D.provincias)for(const ring of D.provincias[k]){b.beginPath();ring.forEach(([x,y],i)=>{const[p,q]=P(x,y);i?b.lineTo(p,q):b.moveTo(p,q)});b.closePath();fn()}};
+function dibuja(){
+ const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;
+ s=Math.min(cv.width/V.w,cv.height/V.h);ox=(cv.width-V.w*s)/2;oy=(cv.height-V.h*s)/2;
+ base=document.createElement('canvas');base.width=cv.width;base.height=cv.height;const b=base.getContext('2d');
+ b.fillStyle='#F7F8F9';b.fillRect(0,0,base.width,base.height);
+ anillos(b,()=>{b.fillStyle='#EEF2F4';b.fill()});
+ const t=Math.max(1,10*s),g=t>6?Math.max(.5,t*.06):0;
+ for(const c of D.celdas){const[p,q]=P(c[0],c[1]);if(p<-t||q<-t||p>cv.width+t||q>cv.height+t)continue;b.fillStyle=col(c[2]);b.fillRect(p-t/2+g/2,q-t/2+g/2,t-g,t-g)}
+ b.strokeStyle='rgba(74,96,109,.55)';b.lineWidth=Math.max(.6,dpr*.7);anillos(b,()=>b.stroke());
+ b.font=`600 ${Math.round(11.5*dpr)}px Inter,system-ui,sans-serif`;b.textAlign='center';b.lineJoin='round';
+ for(const[n,[x,y]]of Object.entries(D.capitales)){const[p,q]=P(x,y);b.fillStyle='#0D2430';b.beginPath();b.arc(p,q,2.4*dpr,0,7);b.fill();const yy=n==='Cádiz'?q+16*dpr:q-7*dpr;b.lineWidth=3*dpr;b.strokeStyle='#F7F8F9';b.strokeText(n,p,yy);b.fillText(n,p,yy)}
+ pinta();
+}
+function pinta(){
+ cx.drawImage(base,0,0);const t=Math.max(1,10*s);
+ if(mun!=null){cx.strokeStyle='#E5A93B';cx.lineWidth=Math.max(1.2,t*.14);D.celdas.forEach(c=>{const n=D.municipios[c[4]]||'';if(n.split(' / ').includes(mun)){const[p,q]=P(c[0],c[1]);cx.strokeRect(p-t/2,q-t/2,t,t)}})}
+ if(sel>=0){const c=D.celdas[sel],[p,q]=P(c[0],c[1]),z=Math.max(t+4*dpr,10*dpr);cx.lineWidth=2.5*dpr;cx.strokeStyle='#E5A93B';cx.strokeRect(p-z/2,q-z/2,z,z);cx.lineWidth=1*dpr;cx.strokeStyle='#0D2430';cx.strokeRect(p-z/2-2*dpr,q-z/2-2*dpr,z+4*dpr,z+4*dpr)}
+}
+const aDatos=(ev)=>{const r=cv.getBoundingClientRect();return[V.x+((ev.clientX-r.left)*dpr-ox)/s,V.y+V.h-((ev.clientY-r.top)*dpr-oy)/s]};
+function busca(ev){
+ const[x,y]=aDatos(ev),rad=Math.max(8,(ev.pointerType==='mouse'?6:14)*dpr/s);
+ let best=-1,bd=rad*rad;const gx=Math.floor(x/10),gy=Math.floor(y/10),n=Math.ceil(rad/10);
+ for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)for(const k of idx.get((gx+i)+','+(gy+j))||[]){const c=D.celdas[k],d=(c[0]-x)**2+(c[1]-y)**2;if(d<bd){bd=d;best=k}}
+ return best;
+}
+function muestra(i){
+ sel=i;pinta();if(i<0)return;const c=D.celdas[i],n=D.municipios[c[4]]||'—',m=n.split(' / ')[0],R=D.resumen[m];
+ const pr=R?D.provnom[R[3]]:'';
+ ficha.innerHTML=`<b>${n}</b>${pr?' · '+pr:''}<br>Contratos firmados en 2025 por cada asalariado que trabaja en el municipio: <b>${f(c[2])}</b><br><small>Temporales: ${fp(c[3])} de los contratos</small>`+(R&&!n.includes(' / ')?`<br><small>${fn(R[2])} contratos; ${fn(R[4])} asalariados de media</small>`:'');
+}
+function zoom(fac,cxD,cyD){const w=Math.min(W,Math.max(250,V.w*fac)),h=w*H/W;cxD=cxD??V.x+V.w/2;cyD=cyD??V.y+V.h/2;V={x:Math.min(W-w,Math.max(0,cxD-w/2)),y:Math.min(H-h,Math.max(0,cyD-h/2)),w,h};cv.style.touchAction=V.w<W?'none':'pan-y';dibuja()}
+// arrastrar para mover (solo con zoom), tocar o pasar el ratón para ver la ficha
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,v:{...V},mov:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+ if(drag&&V.w<W){const dx=(e.clientX-drag.x)*dpr/s,dy=(e.clientY-drag.y)*dpr/s;if(Math.abs(dx)+Math.abs(dy)>3/s*dpr)drag.mov=true;
+  if(drag.mov){V.x=Math.min(W-V.w,Math.max(0,drag.v.x-dx));V.y=Math.min(H-V.h,Math.max(0,drag.v.y+dy));dibuja();return}}
+ if(e.pointerType==='mouse'&&!drag)muestra(busca(e))});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.mov)muestra(busca(e));drag=null});
+cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=aDatos(e);zoom(e.deltaY>0?1.25:0.8,x,y)},{passive:false});
+cv.addEventListener('dblclick',e=>{const[x,y]=aDatos(e);zoom(0.5,x,y)});
+document.getElementById('z-mas').onclick=()=>zoom(0.5,sel>=0?D.celdas[sel][0]:undefined,sel>=0?D.celdas[sel][1]:undefined);
+document.getElementById('z-menos').onclick=()=>zoom(2);
+document.getElementById('z-todo').onclick=()=>{V={x:0,y:0,w:W,h:H};cv.style.touchAction='pan-y';dibuja()};
+document.getElementById('busca').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase(),k=nombres.find(m=>m.toLowerCase()===v);mun=k||null;sel=-1;
+ if(k){const cs=D.celdas.filter(c=>(D.municipios[c[4]]||'').split(' / ').includes(k));const xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);let w=Math.max(400,(x1-x0)*1.6,(y1-y0)*1.6*W/H);w=Math.min(W,w);
+  V.w=w;V.h=w*H/W;zoom(1,(x0+x1)/2,(y0+y1)/2);
+  const R=D.resumen[k];ficha.innerHTML=`<b>${k}</b> · ${D.provnom[R[3]]}<br>Contratos por asalariado en 2025: <b>${f(R[0])}</b><br><small>${fn(R[2])} contratos, ${fp(R[1])} temporales; ${fn(R[4])} asalariados que trabajan en el municipio (media del año). Sus cuadrículas, con borde ámbar.</small>`}else pinta()});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(dibuja,150)});dibuja();
+})();
+</script>
+</body></html>
