@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Envejecimiento por zonas en Andalucía, 2025</title>
+<meta name="description" content="Andalucía ya tiene más mayores que niños, y el cambio es más rápido fuera de los pueblos pequeños. Mapa por cuadrículas de 1 km y buscador de municipio.">
+<meta property="og:title" content="Andalucía ya tiene más mayores que niños">
+<meta property="og:description" content="Envejecimiento por cuadrículas de 1 km, 2016-2025, y por municipio. Atlas Andaluz, observatorio no oficial.">
+<meta property="og:image" content="https://atlasandaluz.github.io/envejecimiento-2025/tarjeta.png"><meta property="og:url" content="https://atlasandaluz.github.io/envejecimiento-2025/"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://atlasandaluz.github.io/envejecimiento-2025/tarjeta.png"><meta name="twitter:site" content="@AtlasAndaluz">
+<link rel="icon" href="../avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fc3cf);--card:light-dark(#ffffff,#0c3242);--acc:#ff2e7e;--bar:light-dark(#06222e,#dff1f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 48px}
+h1,h2{font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:24px;margin-top:36px}
+.lead{font-size:18px;max-width:68ch;color:var(--soft)}
+figure{margin:20px 0;background:#fff;border-radius:6px;overflow:hidden}figure img{width:100%;display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:22px 0}
+.kpis div{background:var(--card);padding:16px 18px;border-radius:6px}
+.kpis b{display:block;font:700 38px/1.1 "Space Grotesk",sans-serif}.kpis span{font-size:14px;color:var(--soft)}
+.row{display:grid;grid-template-columns:9.5em 1fr;gap:6px 12px;align-items:center;margin:8px 0;font-size:15px}
+.trk{position:relative;height:30px}.b{position:absolute;left:0;height:13px;border-radius:0 4px 4px 0}
+.b.o{top:0;background:var(--soft);opacity:.45}.b.n{top:15px;background:var(--acc)}
+.trk i{position:absolute;font-style:normal;font-size:12.5px;left:calc(var(--w) + 6px)}
+.trk i.o{top:-2px}.trk i.n{top:13px;font-weight:600}
+.legend{font-size:13px;color:var(--soft)}.legend em{display:inline-block;width:12px;height:10px;margin:0 4px 0 12px;font-style:normal}
+p,li{max-width:70ch}small,.src{font-size:13.5px;color:var(--soft)}
+.mapa-i{background:#F7F8F9;color:#0D2430;border-radius:6px;padding:12px;margin:16px 0}
+.mapa-i input{width:100%;max-width:360px;font:15px Inter,system-ui,sans-serif;padding:8px 10px;border:1px solid #B8C6CD;border-radius:5px;background:#fff;color:#0D2430}
+.zoom{display:flex;gap:6px;margin-top:8px}.zoom button{font:600 15px Inter,system-ui,sans-serif;min-width:38px;height:34px;padding:0 10px;border:1px solid #B8C6CD;border-radius:5px;background:#fff;color:#0D2430;cursor:pointer}
+.lienzo{position:relative;width:100%;aspect-ratio:519/300;margin-top:10px;touch-action:pan-y}
+.lienzo canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.leyenda-i{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:#4A606D;margin-top:6px}
+.leyenda-i span{display:inline-flex;align-items:center;gap:4px}.leyenda-i i{width:14px;height:10px;display:inline-block}
+.ficha{margin-top:10px;background:#fff;border-left:4px solid #E5A93B;padding:10px 12px;font-size:15px;min-height:3.2em;border-radius:0 5px 5px 0}
+.ficha b{font-weight:600}.ficha small{color:#4A606D;font-size:13px}
+
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:13.5px;margin:12px 0;width:100%}th,td{padding:6px 5px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--soft) 30%,transparent)}th:first-child,td:first-child{text-align:left}
+.serie{font:600 14px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+dl.glos dt{font-weight:600;margin-top:10px}dl.glos dd{margin:2px 0 0;max-width:70ch}
+</style></head><body><main>
+<p class="serie">Población #2</p>
+<h1>Andalucía ya tiene más mayores que niños, y el cambio corre más fuera de los pueblos pequeños</h1>
+<p class="lead">En 2016 había en Andalucía 100 personas de 65 años o más por cada 100 menores de 15. A 1 de enero de 2026 hay 146. Los pueblos pequeños ya estaban muy envejecidos; ahora son las ciudades, sus coronas y los municipios medianos los que envejecen más deprisa.</p>
+<div class="kpis">
+<div><b>146</b><span>mayores por cada 100 niños en Andalucía, 1/1/2026 (100 en 2016)</span></div>
+<div><b>71 de 88</b><span>municipios de más de 20.000 habitantes con más mayores que niños en 2025 (45 en 2021)</span></div>
+<div><b>+11 % / +20 %</b><span>subida 2021-2025 en los pueblos de menos de 5.000 habitantes / en los de más de 5.000</span></div>
+<div><b>276</b><span>mayores por cada 100 niños en Cádiz capital, 2025</span></div>
+</div>
+<figure><img src="mapa_2016_2025.png" alt="Mapa comparativo de Andalucía en cuadrículas de 1 km² (2016 arriba, 2025 abajo) con mayores de 64 por cada 100 menores de 16. Las áreas verdes (más niños) se reducen en el valle del Guadalquivir, las costas y las áreas metropolitanas, y se extienden los tonos teja (más mayores)."></figure>
+
+<h2>Busca tu zona</h2>
+<p>Toca una cuadrícula (o pasa el ratón) para ver a qué municipio corresponde y cuántos mayores hay por cada 100 niños en 2025 y en 2016. Escribe tu municipio para acercar el mapa a él y ver su dato oficial; con + y − amplías, y con el mapa ampliado puedes arrastrarlo.</p>
+<div class="mapa-i">
+<input id="busca" list="lista-mun" placeholder="Escribe un municipio…" autocomplete="off" aria-label="Buscar municipio">
+<datalist id="lista-mun"></datalist>
+<div class="zoom"><button id="z-mas" aria-label="Acercar">+</button><button id="z-menos" aria-label="Alejar">−</button><button id="z-todo">Toda Andalucía</button></div>
+<div class="lienzo"><canvas id="cv" aria-label="Mapa interactivo de Andalucía por cuadrículas de 1 km con el índice de envejecimiento de 2025"></canvas></div>
+<div class="leyenda-i" id="ley"></div>
+<div class="ficha" id="ficha">Toca o pasa el ratón por el mapa.</div>
+</div>
+<p class="src">Cada cuadrícula toma el valor de la zona censal en que cae su centro; en las ciudades una cuadrícula abarca varias zonas, así que el dato por cuadrícula es orientativo. El dato «municipio entero» es el oficial del INE.</p>
+
+<h2>Los pueblos ya eran mayores; el resto acelera casi el doble</h2>
+<p>Con los datos oficiales por municipio (Censos anuales de población del INE), entre 2021 y 2025 el número de mayores por cada 100 niños subió un 11 % en los 529 municipios de menos de 5.000 habitantes, que ya partían de 174. En los municipios más grandes subió entre un 20 % y un 23 %: casi el doble en porcentaje. En puntos la diferencia es menor (de +18 en los pueblos pequeños a +25 en las ciudades de más de 100.000), porque los pueblos parten de un nivel mucho más alto.</p>
+<figure><img src="tamano.png" alt="Gráfico de puntos: mayores de 64 por cada 100 menores de 15 en 2021 y 2025 por tamaño de municipio. Menos de 5.000: de 174 a 192 (+11 %); 5.000-20.000: de 107 a 128 (+20 %); 20.000-100.000: de 99 a 122 (+23 %); más de 100.000: de 124 a 149 (+20 %)."></figure>
+
+<h2>Municipios grandes que han cruzado la línea</h2>
+<p>De los 88 municipios de más de 20.000 habitantes, 45 tenían más mayores que niños en 2021; en 2025, 71. Estos son los 26 que la han cruzado en cuatro años (mayores por cada 100 menores de 15):</p>
+<div class="tw"><table><tr><th>Municipio</th><th>Habitantes</th><th>2021</th><th>2025</th><th>Subida</th></tr><tr><td>Dos Hermanas</td><td>142.463</td><td>80</td><td><b>101</b></td><td>+27 %</td></tr><tr><td>Algeciras</td><td>126.500</td><td>97</td><td><b>118</b></td><td>+21 %</td></tr><tr><td>Chiclana de la Frontera</td><td>90.997</td><td>85</td><td><b>112</b></td><td>+32 %</td></tr><tr><td>Alcalá de Guadaíra</td><td>77.718</td><td>85</td><td><b>112</b></td><td>+32 %</td></tr><tr><td>Sanlúcar de Barrameda</td><td>69.952</td><td>98</td><td><b>128</b></td><td>+30 %</td></tr><tr><td>Motril</td><td>60.160</td><td>98</td><td><b>124</b></td><td>+27 %</td></tr><tr><td>Utrera</td><td>52.489</td><td>99</td><td><b>121</b></td><td>+22 %</td></tr><tr><td>Rincón de la Victoria</td><td>52.355</td><td>77</td><td><b>101</b></td><td>+31 %</td></tr><tr><td>Mairena del Aljarafe</td><td>48.032</td><td>79</td><td><b>106</b></td><td>+34 %</td></tr><tr><td>Lucena</td><td>43.410</td><td>93</td><td><b>114</b></td><td>+23 %</td></tr><tr><td>La Rinconada</td><td>40.747</td><td>78</td><td><b>104</b></td><td>+34 %</td></tr><tr><td>Los Palacios y Villafranca</td><td>38.778</td><td>82</td><td><b>103</b></td><td>+25 %</td></tr><tr><td>San Roque</td><td>34.873</td><td>89</td><td><b>105</b></td><td>+18 %</td></tr><tr><td>Coria del Río</td><td>31.292</td><td>86</td><td><b>108</b></td><td>+26 %</td></tr><tr><td>Lebrija</td><td>27.767</td><td>93</td><td><b>116</b></td><td>+24 %</td></tr><tr><td>Alhaurín el Grande</td><td>27.610</td><td>93</td><td><b>104</b></td><td>+12 %</td></tr><tr><td>Adra</td><td>25.579</td><td>90</td><td><b>107</b></td><td>+18 %</td></tr><tr><td>Tomares</td><td>25.577</td><td>73</td><td><b>105</b></td><td>+44 %</td></tr><tr><td>Armilla</td><td>25.259</td><td>80</td><td><b>112</b></td><td>+40 %</td></tr><tr><td>Almonte</td><td>25.236</td><td>87</td><td><b>105</b></td><td>+21 %</td></tr><tr><td>Los Barrios</td><td>24.588</td><td>78</td><td><b>105</b></td><td>+35 %</td></tr><tr><td>Conil de la Frontera</td><td>24.133</td><td>97</td><td><b>118</b></td><td>+22 %</td></tr><tr><td>San Juan de Aznalfarache</td><td>23.455</td><td>98</td><td><b>110</b></td><td>+11 %</td></tr><tr><td>Maracena</td><td>22.372</td><td>89</td><td><b>117</b></td><td>+32 %</td></tr><tr><td>Isla Cristina</td><td>21.617</td><td>94</td><td><b>125</b></td><td>+33 %</td></tr><tr><td>La Zubia</td><td>20.398</td><td>92</td><td><b>126</b></td><td>+37 %</td></tr></table></div>
+<figure><img src="mapa.png" alt="Mapa de Andalucía en cuadrículas de 1 km con el índice de envejecimiento de 2025 y las capitales; verde en el área de Sevilla, la costa de Huelva y el poniente almeriense; teja oscuro en la sierra y el interior oriental."></figure>
+
+<h2>Dónde sube más deprisa</h2>
+<p>Los diez municipios de más de 20.000 habitantes donde más ha subido entre 2021 y 2025. Muchos son coronas de las ciudades y municipios de la bahía de Cádiz.</p>
+<div class="tw"><table><tr><th>Municipio</th><th>Habitantes</th><th>2021</th><th>2025</th><th>Subida</th></tr><tr><td>Tomares</td><td>25.577</td><td>73</td><td><b>105</b></td><td>+44 %</td></tr><tr><td>Bormujos</td><td>23.086</td><td>50</td><td><b>71</b></td><td>+43 %</td></tr><tr><td>Puerto Real</td><td>42.472</td><td>102</td><td><b>145</b></td><td>+42 %</td></tr><tr><td>Las Gabias</td><td>23.763</td><td>53</td><td><b>75</b></td><td>+42 %</td></tr><tr><td>Armilla</td><td>25.259</td><td>80</td><td><b>112</b></td><td>+40 %</td></tr><tr><td>Aljaraque</td><td>22.772</td><td>59</td><td><b>82</b></td><td>+38 %</td></tr><tr><td>San Fernando</td><td>93.490</td><td>118</td><td><b>162</b></td><td>+38 %</td></tr><tr><td>La Zubia</td><td>20.398</td><td>92</td><td><b>126</b></td><td>+37 %</td></tr><tr><td>Los Barrios</td><td>24.588</td><td>78</td><td><b>105</b></td><td>+35 %</td></tr><tr><td>Mairena del Aljarafe</td><td>48.032</td><td>79</td><td><b>106</b></td><td>+34 %</td></tr></table></div>
+
+<h2>Por provincias, a 1 de enero de 2026</h2>
+<p>Mayores de 64 por cada 100 menores de 15 (SIDEMA, IECA): Jaén 178, Córdoba 173, Granada 155, Cádiz 153, Málaga 145, Huelva 144, Sevilla 138 y Almería 109; Andalucía, 146. Cádiz es la que más deprisa ha subido: de 92 en 2016 a 153 en 2026. Almería fue la última provincia en pasar de 100, en 2024.</p>
+
+<h2>Qué sugiere para la política pública</h2>
+<ul>
+<li>El envejecimiento ya no es solo un problema de pueblos pequeños: las coronas metropolitanas que crecieron con familias jóvenes envejecen a la vez, y eso adelanta la demanda de cuidados, centros de día y transporte adaptado donde hasta ahora se planificaban colegios.</li>
+<li>Los pueblos pequeños siguen siendo los más envejecidos (192): ahí el reto es sostener servicios con poca población, no anticipar.</li>
+<li>Es una pista, no una causa: el mapa no explica por qué. Cruzarlo con natalidad, vivienda y migraciones es el paso siguiente.</li>
+</ul>
+
+<h2>Glosario</h2>
+<dl class="glos">
+<dt>Mayores por cada 100 niños (índice de envejecimiento)</dt><dd>Cuántas personas de 65 años o más hay por cada 100 niños. 100 significa tantos mayores como niños; 200, el doble de mayores. En los mapas por cuadrícula (EPABRA) los niños son los menores de 16; en los datos por municipio y provincia (INE y SIDEMA) son los menores de 15, por eso las cifras de los mapas salen algo más bajas.</dd>
+<dt>Zona censal (sección censal)</dt><dd>La unidad más pequeña con datos de población: barrios o partes de un pueblo, de unos 1.000 a 2.500 habitantes.</dd>
+<dt>Cuadrícula de 1 km</dt><dd>Cada cuadrado del mapa es 1 km² con población. Toma el dato de la zona censal en que cae su centro.</dd>
+<dt>Corona metropolitana</dt><dd>Los municipios que rodean a una capital y forman con ella una misma área urbana, como el Aljarafe en Sevilla o el área de Granada.</dd>
+</dl>
+
+<h2>Cómo se ha hecho</h2>
+<p class="src">Mapas: IECA, Estadísticas de Población de Andalucía basadas en Registros Administrativos (EPABRA), indicadores por sección censal 2016-2025, actualizados el 15/12/2026 (índice de envejecimiento, columna I1, y porcentaje de mayores, I17). Cada cuadrícula habitada de la malla de población de 1 km del IECA (2024) toma el valor de la sección en que cae su centro. El total andaluz de los mapas (94 en 2016 y 132 en 2025) se estima sumando mayores (población de la cuadrícula × % de mayores) y menores (mayores ÷ índice), con la población de 2024 como peso fijo: es aproximado. El IECA acota los valores extremos de cada sección (percentiles 0,5 y 99,5). Municipios: INE, Censos anuales de población a 1 de enero de 2021 y 2025 (vía IECA, BADEA), mayores de 64 entre menores de 15 × 100; el tamaño del municipio es su población de 2025. Provincias y Andalucía 2016-2026: IECA, SIDEMA (publicado el 02/12/2026); los años 2021-2023 se recalcularon con los Censos. Elaboración propia.</p>
+<p class="src">Atlas Andaluz · observatorio no oficial. No representa al IECA ni a ninguna administración.</p>
+<p class="src"><a href="../">← Todas las notas de Atlas Andaluz</a></p></main>
+<script src="datos.js"></script>
+<script>(()=>{
+const D=DATOS,cv=document.getElementById('cv'),cx=cv.getContext('2d'),ficha=document.getElementById('ficha');
+const W=5190,H=3000,PASOS=[[25,[14,82,96]],[50,[62,158,146]],[100,[241,226,188]],[200,[217,138,74]],[400,[110,42,22]]];
+const col=v=>{if(v==null)return'#B8C6CD';v=Math.min(400,Math.max(25,v));for(let i=1;i<PASOS.length;i++){const[a,ca]=PASOS[i-1],[b,cb]=PASOS[i];if(v<=b){const t=Math.log(v/a)/Math.log(b/a);return`rgb(${ca.map((c,k)=>Math.round(c+(cb[k]-c)*t)).join(',')})`}}};
+const f=v=>v==null?'sin dato':String(Math.round(v));
+const COL=[25,50,100,200,400].map(col),ETQ=['25 (muchos más niños)','50','100 (igual)','200 (el doble de mayores)','400+'];
+document.getElementById('ley').innerHTML=COL.map((c,i)=>`<span><i style="background:${c}"></i>${ETQ[i]}</span>`).join('')+'<span><i style="background:#B8C6CD"></i>sin dato</span>';
+const nombres=Object.keys(D.resumen).sort((a,b)=>a.localeCompare(b,'es'));
+document.getElementById('lista-mun').innerHTML=nombres.map(m=>`<option value="${m}">`).join('');
+const idx=new Map();D.celdas.forEach((c,i)=>{const k=Math.floor(c[0]/10)+','+Math.floor(c[1]/10);(idx.get(k)||idx.set(k,[]).get(k)).push(i)});
+let V={x:0,y:0,w:W,h:H},s=1,ox=0,oy=0,base=null,sel=-1,mun=null,dpr=1;
+const P=(x,y)=>[ox+(x-V.x)*s,oy+(V.y+V.h-y)*s];
+const anillos=(b,fn)=>{for(const k in D.provincias)for(const ring of D.provincias[k]){b.beginPath();ring.forEach(([x,y],i)=>{const[p,q]=P(x,y);i?b.lineTo(p,q):b.moveTo(p,q)});b.closePath();fn()}};
+function dibuja(){
+ const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;
+ s=Math.min(cv.width/V.w,cv.height/V.h);ox=(cv.width-V.w*s)/2;oy=(cv.height-V.h*s)/2;
+ base=document.createElement('canvas');base.width=cv.width;base.height=cv.height;const b=base.getContext('2d');
+ b.fillStyle='#F7F8F9';b.fillRect(0,0,base.width,base.height);
+ anillos(b,()=>{b.fillStyle='#EEF2F4';b.fill()});
+ const t=Math.max(1,10*s),g=t>6?Math.max(.5,t*.06):0;
+ for(const c of D.celdas){const[p,q]=P(c[0],c[1]);if(p<-t||q<-t||p>cv.width+t||q>cv.height+t)continue;b.fillStyle=col(c[2]);b.fillRect(p-t/2+g/2,q-t/2+g/2,t-g,t-g)}
+ b.strokeStyle='rgba(74,96,109,.55)';b.lineWidth=Math.max(.6,dpr*.7);anillos(b,()=>b.stroke());
+ b.font=`600 ${Math.round(11.5*dpr)}px Inter,system-ui,sans-serif`;b.textAlign='center';b.lineJoin='round';
+ for(const[n,[x,y]]of Object.entries(D.capitales)){const[p,q]=P(x,y);b.fillStyle='#0D2430';b.beginPath();b.arc(p,q,2.4*dpr,0,7);b.fill();const yy=n==='Cádiz'?q+16*dpr:q-7*dpr;b.lineWidth=3*dpr;b.strokeStyle='#F7F8F9';b.strokeText(n,p,yy);b.fillText(n,p,yy)}
+ pinta();
+}
+function pinta(){
+ cx.drawImage(base,0,0);const t=Math.max(1,10*s);
+ if(mun!=null){cx.strokeStyle='#E5A93B';cx.lineWidth=Math.max(1.2,t*.14);D.celdas.forEach(c=>{const n=D.municipios[c[4]]||'';if(n.split(' / ').includes(mun)){const[p,q]=P(c[0],c[1]);cx.strokeRect(p-t/2,q-t/2,t,t)}})}
+ if(sel>=0){const c=D.celdas[sel],[p,q]=P(c[0],c[1]),z=Math.max(t+4*dpr,10*dpr);cx.lineWidth=2.5*dpr;cx.strokeStyle='#E5A93B';cx.strokeRect(p-z/2,q-z/2,z,z);cx.lineWidth=1*dpr;cx.strokeStyle='#0D2430';cx.strokeRect(p-z/2-2*dpr,q-z/2-2*dpr,z+4*dpr,z+4*dpr)}
+}
+const aDatos=(ev)=>{const r=cv.getBoundingClientRect();return[V.x+((ev.clientX-r.left)*dpr-ox)/s,V.y+V.h-((ev.clientY-r.top)*dpr-oy)/s]};
+function busca(ev){
+ const[x,y]=aDatos(ev),rad=Math.max(8,(ev.pointerType==='mouse'?6:14)*dpr/s);
+ let best=-1,bd=rad*rad;const gx=Math.floor(x/10),gy=Math.floor(y/10),n=Math.ceil(rad/10);
+ for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)for(const k of idx.get((gx+i)+','+(gy+j))||[]){const c=D.celdas[k],d=(c[0]-x)**2+(c[1]-y)**2;if(d<bd){bd=d;best=k}}
+ return best;
+}
+function muestra(i){
+ sel=i;pinta();if(i<0)return;const c=D.celdas[i],n=D.municipios[c[4]]||'—',m=n.split(' / ')[0],R=D.resumen[m];
+ const pr=R?D.provnom[R[3]]:'';
+ ficha.innerHTML=`<b>${n}</b>${pr?' · '+pr:''}<br>Mayores de 64 por cada 100 menores de 16 en esta cuadrícula: <b>${f(c[2])}</b> en 2025, ${f(c[3])} en 2016`+(R&&!n.includes(' / ')?`<br><small>Municipio entero (dato oficial, mayores de 64 por cada 100 menores de 15): ${f(R[0])} en 2025, ${f(R[1])} en 2021</small>`:'');
+}
+function zoom(fac,cxD,cyD){const w=Math.min(W,Math.max(250,V.w*fac)),h=w*H/W;cxD=cxD??V.x+V.w/2;cyD=cyD??V.y+V.h/2;V={x:Math.min(W-w,Math.max(0,cxD-w/2)),y:Math.min(H-h,Math.max(0,cyD-h/2)),w,h};cv.style.touchAction=V.w<W?'none':'pan-y';dibuja()}
+// arrastrar para mover (solo con zoom), tocar o pasar el ratón para ver la ficha
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,v:{...V},mov:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+ if(drag&&V.w<W){const dx=(e.clientX-drag.x)*dpr/s,dy=(e.clientY-drag.y)*dpr/s;if(Math.abs(dx)+Math.abs(dy)>3/s*dpr)drag.mov=true;
+  if(drag.mov){V.x=Math.min(W-V.w,Math.max(0,drag.v.x-dx));V.y=Math.min(H-V.h,Math.max(0,drag.v.y+dy));dibuja();return}}
+ if(e.pointerType==='mouse'&&!drag)muestra(busca(e))});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.mov)muestra(busca(e));drag=null});
+cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=aDatos(e);zoom(e.deltaY>0?1.25:0.8,x,y)},{passive:false});
+cv.addEventListener('dblclick',e=>{const[x,y]=aDatos(e);zoom(0.5,x,y)});
+document.getElementById('z-mas').onclick=()=>zoom(0.5,sel>=0?D.celdas[sel][0]:undefined,sel>=0?D.celdas[sel][1]:undefined);
+document.getElementById('z-menos').onclick=()=>zoom(2);
+document.getElementById('z-todo').onclick=()=>{V={x:0,y:0,w:W,h:H};cv.style.touchAction='pan-y';dibuja()};
+document.getElementById('busca').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase(),k=nombres.find(m=>m.toLowerCase()===v);mun=k||null;sel=-1;
+ if(k){const cs=D.celdas.filter(c=>(D.municipios[c[4]]||'').split(' / ').includes(k));const xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);let w=Math.max(400,(x1-x0)*1.6,(y1-y0)*1.6*W/H);w=Math.min(W,w);
+  V.w=w;V.h=w*H/W;zoom(1,(x0+x1)/2,(y0+y1)/2);
+  const R=D.resumen[k];ficha.innerHTML=`<b>${k}</b> · ${D.provnom[R[3]]}<br>Mayores de 64 por cada 100 menores de 15: <b>${f(R[0])}</b> en 2025, ${f(R[1])} en 2021<br><small>${R[2].toLocaleString('es-ES')} habitantes. Sus cuadrículas, con borde ámbar; toca una para ver su dato.</small>`}else pinta()});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(dibuja,150)});dibuja();
+})();
+</script>
+</body></html>
