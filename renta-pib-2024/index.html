@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Por qué Huelva y Almería producen más de lo que ganan sus vecinos</title>
+<meta name="description" content="Huelva y Almería están entre las provincias andaluzas que más producen por habitante y son las dos de menor renta de España. Mapa de renta por cuadrículas de 1 km y causas con datos oficiales.">
+<meta property="og:title" content="Huelva y Almería producen más de lo que ganan sus vecinos">
+<meta property="og:description" content="Renta neta por persona por cuadrículas de 1 km y por qué no llega a los hogares: pensiones, empleo público, empresas y capital de fuera. Atlas Andaluz, observatorio no oficial.">
+<meta property="og:image" content="https://atlasandaluz.github.io/renta-pib-2024/tarjeta.png"><meta property="og:url" content="https://atlasandaluz.github.io/renta-pib-2024/"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://atlasandaluz.github.io/renta-pib-2024/tarjeta.png"><meta name="twitter:site" content="@AtlasAndaluz">
+<link rel="icon" href="../avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fc3cf);--card:light-dark(#ffffff,#0c3242);--acc:#ff2e7e;--bar:light-dark(#06222e,#dff1f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 48px}
+h1,h2{font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:24px;margin-top:36px}
+.lead{font-size:18px;max-width:68ch;color:var(--soft)}
+figure{margin:20px 0;background:#fff;border-radius:6px;overflow:hidden}figure img{width:100%;display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:22px 0}
+.kpis div{background:var(--card);padding:16px 18px;border-radius:6px}
+.kpis b{display:block;font:700 38px/1.1 "Space Grotesk",sans-serif}.kpis span{font-size:14px;color:var(--soft)}
+.row{display:grid;grid-template-columns:9.5em 1fr;gap:6px 12px;align-items:center;margin:8px 0;font-size:15px}
+.trk{position:relative;height:30px}.b{position:absolute;left:0;height:13px;border-radius:0 4px 4px 0}
+.b.o{top:0;background:var(--soft);opacity:.45}.b.n{top:15px;background:var(--acc)}
+.trk i{position:absolute;font-style:normal;font-size:12.5px;left:calc(var(--w) + 6px)}
+.trk i.o{top:-2px}.trk i.n{top:13px;font-weight:600}
+.legend{font-size:13px;color:var(--soft)}.legend em{display:inline-block;width:12px;height:10px;margin:0 4px 0 12px;font-style:normal}
+p,li{max-width:70ch}small,.src{font-size:13.5px;color:var(--soft)}
+.mapa-i{background:#F7F8F9;color:#0D2430;border-radius:6px;padding:12px;margin:16px 0}
+.mapa-i input{width:100%;max-width:360px;font:15px Inter,system-ui,sans-serif;padding:8px 10px;border:1px solid #B8C6CD;border-radius:5px;background:#fff;color:#0D2430}
+.zoom{display:flex;gap:6px;margin-top:8px}.zoom button{font:600 15px Inter,system-ui,sans-serif;min-width:38px;height:34px;padding:0 10px;border:1px solid #B8C6CD;border-radius:5px;background:#fff;color:#0D2430;cursor:pointer}
+.lienzo{position:relative;width:100%;aspect-ratio:519/300;margin-top:10px;touch-action:pan-y}
+.lienzo canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.leyenda-i{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:#4A606D;margin-top:6px}
+.leyenda-i span{display:inline-flex;align-items:center;gap:4px}.leyenda-i i{width:14px;height:10px;display:inline-block}
+.ficha{margin-top:10px;background:#fff;border-left:4px solid #E5A93B;padding:10px 12px;font-size:15px;min-height:3.2em;border-radius:0 5px 5px 0}
+.ficha b{font-weight:600}.ficha small{color:#4A606D;font-size:13px}
+
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:13.5px;margin:12px 0;width:100%}th,td{padding:6px 5px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--soft) 30%,transparent)}th:first-child,td:first-child{text-align:left}
+tr.d td{font-weight:600}
+.serie{font:600 14px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+dl.glos dt{font-weight:600;margin-top:10px}dl.glos dd{margin:2px 0 0;max-width:70ch}
+</style></head><body><main>
+<p class="serie">Economía #1</p>
+<h1>Huelva y Almería producen más de lo que ganan sus vecinos</h1>
+<p class="lead">Huelva y Almería son la segunda y la tercera provincia andaluza en PIB por habitante, por delante de Málaga y Córdoba. Pero son las dos de menor renta de España: 12.765 € y 12.244 € netos por persona en 2024. No es por lo mismo: a Almería le falta colchón público y su riqueza se queda en las empresas; a Huelva, además, el capital le es ajeno.</p>
+<div class="kpis">
+<div><b>52.º y 51.º</b><span>Almería y Huelva en renta neta por persona entre las 52 provincias, 2024</span></div>
+<div><b>49 %</b><span>de su PIB por habitante llega como renta a cada vecino; en Granada, el 58 %</span></div>
+<div><b>−2.300 €</b><span>por habitante en pensiones y salarios públicos y sociales en Almería frente a Granada</span></div>
+<div><b>1.490 €</b><span>de beneficio por habitante de las sociedades no financieras con sede en Almería (Granada, 1.000)</span></div>
+</div>
+<figure><img src="mapa.png" alt="Mapa de Andalucía en cuadrículas de 1 km² con la renta neta media por persona de 2024. Tonos teja oscuros en el poniente almeriense, Níjar, la costa de Huelva y zonas de Sevilla, Cádiz y Málaga; verdes en la costa occidental de Málaga, el Aljarafe y las capitales. Huelva y Almería, con borde marcado."></figure>
+
+<h2>Busca tu zona</h2>
+<p>Toca una cuadrícula (o pasa el ratón) para ver la renta neta media por persona de su zona censal en 2024 y el porcentaje de extranjeros que vive en ella, separando europeos y de África, América o Asia. Escribe tu municipio para acercar el mapa y ver su dato oficial; con + y − amplías y, ampliado, puedes arrastrarlo.</p>
+<div class="mapa-i">
+<input id="busca" list="lista-mun" placeholder="Escribe un municipio…" autocomplete="off" aria-label="Buscar municipio">
+<datalist id="lista-mun"></datalist>
+<div class="zoom"><button id="z-mas" aria-label="Acercar">+</button><button id="z-menos" aria-label="Alejar">−</button><button id="z-todo">Toda Andalucía</button></div>
+<div class="lienzo"><canvas id="cv" aria-label="Mapa interactivo de Andalucía por cuadrículas de 1 km con la renta neta media por persona de 2024"></canvas></div>
+<div class="leyenda-i" id="ley"></div>
+<div class="ficha" id="ficha">Toca o pasa el ratón por el mapa.</div>
+</div>
+<p class="src">Cada cuadrícula toma el valor de la zona censal en que cae su centro; en las ciudades una cuadrícula abarca varias zonas, así que el dato por cuadrícula es orientativo. El dato «municipio entero» es el oficial del INE.</p>
+
+<h2>La anomalía: producen como las de arriba y ganan como las de abajo</h2>
+<p>En España, la renta neta media por persona equivale al 48,8 % del PIB por habitante. En las provincias que producen poco el porcentaje suele subir, porque las pensiones, las prestaciones y los sueldos de la Administración, la educación y la sanidad se pagan con lo recaudado en todo el país y llegan con independencia de lo que produzca cada provincia: Granada llega al 58,4 %, Cádiz al 56,8 % y Jaén al 56,5 %. Huelva (49,3 %) y Almería (49,1 %) se quedan en la media española, sin ese impulso. Las provincias ricas e industriales están aún más abajo (Huesca 41,6 %, Tarragona 42,0 %, Madrid 42,7 %), porque buena parte de su PIB son beneficios y amortizaciones que no llegan como renta a los vecinos.</p>
+<figure><img src="renta_pib.png" alt="Barras: renta neta por persona como porcentaje del PIB por habitante, 2024. Granada 58,4 %, Cádiz 56,8, Jaén 56,5, Málaga 55,7, Córdoba 55,5, Sevilla 52,4, Huelva 49,3 y Almería 49,1; España, 48,8 %."></figure>
+<div class="tw"><table><tr><th>Provincia</th><th>PIB por habitante</th><th>Renta neta por persona</th><th>Renta / PIB</th><th>Puesto en renta (de 52)</th></tr><tr><td>Sevilla</td><td>26.411 €</td><td>13.827 €</td><td>52,4 %</td><td>38.º</td></tr><tr class=d><td>Huelva</td><td>25.911 €</td><td>12.765 €</td><td>49,3 %</td><td>51.º</td></tr><tr class=d><td>Almería</td><td>24.936 €</td><td>12.244 €</td><td>49,1 %</td><td>52.º</td></tr><tr><td>Málaga</td><td>24.683 €</td><td>13.737 €</td><td>55,7 %</td><td>39.º</td></tr><tr><td>Córdoba</td><td>24.023 €</td><td>13.337 €</td><td>55,5 %</td><td>44.º</td></tr><tr><td>Granada</td><td>23.140 €</td><td>13.509 €</td><td>58,4 %</td><td>42.º</td></tr><tr><td>Cádiz</td><td>23.021 €</td><td>13.077 €</td><td>56,8 %</td><td>47.º</td></tr><tr><td>Jaén</td><td>22.729 €</td><td>12.835 €</td><td>56,5 %</td><td>50.º</td></tr></table></div>
+
+<h2>1. Les falta colchón público</h2>
+<p>Con los datos de Hacienda por provincia de residencia (sin cotizaciones de la empresa), las pensiones más los salarios de Administración, educación, sanidad y servicios sociales suman 7.560 € por habitante en Granada, 6.500 en Huelva y 5.260 en Almería: 2.300 € menos que en Granada, y sin contar el paro ni los subsidios agrarios, que ensancharían la diferencia.</p>
+<div class="tw"><table><tr><th>Provincia</th><th>Pensionistas por 100 hab.</th><th>Pensiones €/hab.</th><th>Salarios Adm., educ., sanidad y serv. soc. €/hab.</th><th>Suma €/hab.</th></tr><tr><td>Granada</td><td>21,8</td><td>3.954</td><td>3.606</td><td>7.560</td></tr><tr><td>Córdoba</td><td>23,7</td><td>4.074</td><td>3.326</td><td>7.400</td></tr><tr><td>Jaén</td><td>24,8</td><td>4.104</td><td>3.193</td><td>7.296</td></tr><tr><td>Sevilla</td><td>21,3</td><td>3.934</td><td>3.215</td><td>7.150</td></tr><tr><td>Cádiz</td><td>20,7</td><td>3.962</td><td>3.011</td><td>6.974</td></tr><tr class=d><td>Huelva</td><td>20,5</td><td>3.660</td><td>2.841</td><td>6.501</td></tr><tr><td>Málaga</td><td>17,4</td><td>3.151</td><td>2.610</td><td>5.761</td></tr><tr class=d><td>Almería</td><td>15,9</td><td>2.684</td><td>2.578</td><td>5.262</td></tr></table></div>
+<p>En Almería pesa sobre todo la edad: es la provincia más joven de Andalucía (16,3 % de mayores de 65 en 2025, frente al 21,6 % de Córdoba) y tiene 16 pensionistas por cada 100 vecinos (22 en Granada). Además, solo el 19 % de sus asalariados trabaja en Administración, educación, sanidad y servicios sociales (31 % en Granada); el 45 % está en el campo, el almacén y el comercio. A igual sector, Almería paga más que Granada (en agricultura, 10.869 € al año frente a 5.755; en servicios sociales, 29.862 frente a 27.758), pero su media cae por el peso de los sectores peor pagados.</p>
+
+<h2>2. Almería: la renta se hunde en la zona del invernadero</h2>
+<p>Fuera de la capital, el 31 % de los vecinos vive en zonas donde al menos uno de cada cinco habitantes tiene la nacionalidad de un país de África, América o Asia, sobre todo en El Ejido, Roquetas de Mar, Níjar y Vícar. Su renta media es de 9.670 € por persona; donde son menos del 5 %, 13.480 €. Sin la capital, Almería tiene la renta más baja de las ocho provincias (11.583 €).</p>
+<figure><img src="almeria_zonas.png" alt="Barras: Almería sin la capital, renta neta media por persona según el porcentaje de vecinos de África, América o Asia de la zona. Menos del 5 %: 13.480 €; 5-10 %: 12.650; 10-20 %: 11.710; 20 % o más: 9.670 €, donde vive el 31 % de los vecinos. Según el porcentaje de europeos, la renta va de 11.280 a 11.960 €."></figure>
+<div class="tw"><table><tr><th>Vecinos de África, América o Asia</th><th>Zonas</th><th>Habitantes</th><th>% de los vecinos</th><th>Renta neta por persona</th></tr><tr><td>menos del 5 %</td><td>77</td><td>81.302</td><td>15 %</td><td>13.483 €</td></tr><tr><td>5-10 %</td><td>91</td><td>145.292</td><td>26 %</td><td>12.652 €</td></tr><tr><td>10-20 %</td><td>89</td><td>156.561</td><td>28 %</td><td>11.712 €</td></tr><tr class=d><td>20 % o más</td><td>76</td><td>172.380</td><td>31 %</td><td>9.668 €</td></tr></table></div>
+<p>Con los extranjeros europeos no pasa: la renta apenas cambia entre las zonas con menos del 5 % de europeos (11.280 €) y las que tienen el 20 % o más (11.700 €). Esa media plana junta dos perfiles: en las zonas con más europeos del Levante y el Almanzora (Mojácar, Vera, Turre…) dominan los británicos y la renta es de 12.580 €; en las del Poniente y Níjar, sobre todo Roquetas de Mar, dominan los rumanos y la renta es de 9.170 €. Y el tramo con menos del 5 % de europeos sale algo más bajo porque incluye zonas del invernadero con un 19 % de vecinos de África, América o Asia. Entre las zonas con al menos un 30 % de extranjeros, las de mayoría africana, americana o asiática tienen 9.410 € por persona (138.500 habitantes) y las de mayoría europea, 12.350 € (55.000).</p>
+<div class="tw"><table><tr><th>Vecinos europeos</th><th>Zonas</th><th>Habitantes</th><th>% de los vecinos</th><th>Renta neta por persona</th></tr><tr><td>menos del 5 %</td><td>123</td><td>189.478</td><td>34 %</td><td>11.276 €</td></tr><tr><td>5-10 %</td><td>132</td><td>217.641</td><td>39 %</td><td>11.665 €</td></tr><tr><td>10-20 %</td><td>51</td><td>89.382</td><td>16 %</td><td>11.956 €</td></tr><tr><td>20 % o más</td><td>27</td><td>59.034</td><td>11 %</td><td>11.698 €</td></tr></table></div>
+<p>Los dos datos encajan en el tiempo: el Atlas reparte la renta de 2024 entre la población residente a 1 de enero de 2025, y su población coincide con la del Censo de esa fecha en el 60 % de las zonas (en el total andaluz difieren un 1 %).</p>
+<p>Son medias por zona, no la renta de cada persona según su nacionalidad: en esas zonas viven también españoles con salarios agrarios, y son zonas de hogares más jóvenes y más grandes (3,1 personas por hogar donde los extranjeros superan la mitad), lo que baja la renta por persona. No se compara con otras provincias el tramo «casi sin extranjeros»: en Almería solo vive en él el 7 % de la población, dos tercios en la capital, mientras en Jaén o Córdoba es casi toda la provincia.</p>
+
+<h2>3. Almería: lo que produce se queda en las empresas</h2>
+<p>Las sociedades con sede en Almería declararon en 2024 un beneficio contable de 2.180 € por habitante, pero 690 € son de entidades financieras (la sede de Cajamar está en Almería y gana en toda España). Sin el sector financiero quedan 1.490 € por habitante, un 49 % más que en Granada (1.000 €) y por encima de Huelva (1.080 €), aunque Huelva produce más por habitante. Casi la mitad está en comercio y transporte (691 € por habitante, frente a 253 en Granada), el sector de las comercializadoras y el transporte de la hortaliza. La industria aporta solo 51 €. Ese beneficio cuenta en el PIB, pero no es renta de los hogares mientras la empresa no lo reparte.</p>
+<figure><img src="sociedades.png" alt="Barras: beneficio contable de las sociedades no financieras por habitante en 2024 según la provincia de su sede. Sevilla 2.150 €, Málaga 1.940, Almería 1.490, Córdoba 1.130, Huelva 1.080, Granada 1.000, Jaén 880 y Cádiz 760."></figure>
+<div class="tw"><table><tr><th>Provincia</th><th>Beneficio total €/hab.</th><th>Del cual, financieras €/hab.</th><th>Sin financieras €/hab.</th><th>Sin financieras, % del PIB</th></tr><tr><td>Sevilla</td><td>2.269</td><td>122</td><td>2.147</td><td>8,1 %</td></tr><tr><td>Málaga</td><td>2.857</td><td>916</td><td>1.941</td><td>7,9 %</td></tr><tr class=d><td>Almería</td><td>2.180</td><td>689</td><td>1.491</td><td>6,0 %</td></tr><tr><td>Córdoba</td><td>1.175</td><td>49</td><td>1.126</td><td>4,7 %</td></tr><tr class=d><td>Huelva</td><td>1.082</td><td>5</td><td>1.077</td><td>4,2 %</td></tr><tr><td>Granada</td><td>1.132</td><td>134</td><td>998</td><td>4,3 %</td></tr><tr><td>Jaén</td><td>957</td><td>78</td><td>879</td><td>3,9 %</td></tr><tr><td>Cádiz</td><td>787</td><td>25</td><td>762</td><td>3,3 %</td></tr></table></div>
+<p>Los bancos lo reflejan: los depósitos de hogares y empresas en Almería equivalen a 1,68 veces su renta neta, en la parte alta de Andalucía con Jaén (1,73) y Córdoba (1,66). En Huelva, 1,29; solo Cádiz tiene menos (1,16).</p>
+
+<h2>4. Huelva: el capital es de fuera</h2>
+<p>Huelva produce un 12 % más por habitante que Granada, pero sus sociedades ganan casi lo mismo (1.080 € por habitante sin financieras) y sus vecinos declaran 1.420 € por persona en negocios, rentas del capital y alquileres, el mínimo andaluz (Granada 2.204 €, Málaga 2.676 €). Las grandes plantas de la provincia tributan fuera o pertenecen a grupos de fuera. En el Registro Mercantil: Moeve (antes Cepsa) y Fertiberia están inscritas en Madrid; Endesa Generación y Atalaya Mining Copper, en Sevilla; Atlantic Copper y Minas de Aguas Teñidas (MATSA) están inscritas en Huelva, pero su socio único es extranjero (Freeport-McMoRan y Sandfire), así que sus dividendos salen de la provincia.</p>
+
+<h2>5. El campo no lo explica, la forma de trabajarlo sí</h2>
+<p>Jaén vive tanto del campo como Almería y llega al 56,5 %. El olivar da trabajo pocos meses al año a gente que vive en el pueblo todo el año: 33 de cada 1.000 habitantes cobran el subsidio o la renta agraria (en Almería, 5). Y las ayudas directas de la PAC, que cobran sobre todo personas físicas, dejan en Jaén 490 € por habitante; en Almería, 27. El invernadero da trabajo casi todo el año y recibe pocas ayudas directas; las ayudas a frutas y hortalizas las cobran cooperativas y sociedades, no los hogares.</p>
+<div class="tw"><table><tr><th>Provincia</th><th>Subsidio o renta agraria, por 1.000 hab. (2024)</th><th>Ayudas directas PAC 2025, M€</th><th>PAC €/hab.</th></tr><tr><td>Jaén</td><td>33,2</td><td>302,8</td><td>489</td></tr><tr><td>Córdoba</td><td>30,3</td><td>260,8</td><td>337</td></tr><tr class=d><td>Huelva</td><td>20,4</td><td>40,0</td><td>74</td></tr><tr><td>Granada</td><td>16,7</td><td>120,0</td><td>127</td></tr><tr><td>Sevilla</td><td>16,4</td><td>256,8</td><td>130</td></tr><tr><td>Cádiz</td><td>8,2</td><td>95,5</td><td>76</td></tr><tr><td>Málaga</td><td>5,7</td><td>70,5</td><td>40</td></tr><tr class=d><td>Almería</td><td>4,6</td><td>20,9</td><td>27</td></tr></table></div>
+
+<h2>Qué sugiere para la política pública</h2>
+<ul>
+<li>El PIB por habitante no basta para medir el bienestar de una provincia: en Huelva y Almería mide producción que en buena parte no se queda en los hogares. Los repartos de fondos y los diagnósticos territoriales deberían mirar también la renta disponible.</li>
+<li>En Almería, la renta baja se concentra en las zonas de mano de obra agraria: vivienda, servicios sociales y formación en esas zonas actúan donde está el problema.</li>
+<li>En Huelva, la pregunta es cuánto de la riqueza que sale de su industria y su mina se reinvierte en la provincia.</li>
+<li>Son pistas, no causas probadas: los datos muestran coincidencias y órdenes de magnitud, no cuánto aporta cada factor.</li>
+</ul>
+
+<h2>Cautelas</h2>
+<ul>
+<li><b>PIB y renta no son la misma cosa.</b> El PIB se cuenta donde se produce (la fábrica, la mina, el invernadero); la renta, donde vive la persona. El PIB incluye beneficios que se quedan en las empresas, amortizaciones, impuestos sobre la producción y alquileres imputados a la vivienda propia; la renta del Atlas incluye pensiones y prestaciones, que no son PIB. La renta se divide entre todos los residentes, niños incluidos: con hogares más grandes, sale más baja por persona.</li>
+<li><b>Beneficio de sociedades.</b> Se asigna a la provincia del domicilio fiscal, no de cada planta. Son cuentas no consolidadas: puede haber dividendos entre empresas de un mismo grupo. Una sociedad puede ganar fuera de su provincia lo que declara en ella.</li>
+<li><b>Salarios de Administración, educación, sanidad y servicios sociales</b> (sector «servicios sociales» de Hacienda): incluye también los colegios, clínicas y residencias privados y concertados.</li>
+<li><b>Subvenciones agrarias de la Contabilidad Provincial del IECA:</b> no se usan. Esa partida se reparte entre provincias según el valor añadido de cada rama, no según los pagos reales; daría a Almería más ayuda por habitante que a Jaén, al revés que los pagos de la PAC.</li>
+<li><b>Temporeros.</b> Los trabajadores contratados en origen para la campaña pueden constar en la Seguridad Social con domicilio en Huelva y no en el Atlas de renta si no residen allí a 1 de enero. Su efecto es acotado: en Huelva los afiliados por lugar de trabajo superan a los de residencia en solo un 1,7 % (2025).</li>
+<li><b>No cuantificado:</b> la tributación agraria por módulos, que reduce la renta declarada de los agricultores, y la economía sumergida. No hay estimaciones oficiales por provincia, así que no se usan.</li>
+</ul>
+
+<h2>Glosario</h2>
+<dl class="glos">
+<dt>PIB por habitante</dt><dd>El valor de todo lo que se produce en la provincia en un año, dividido entre sus habitantes. Mide producción, no lo que llega a los bolsillos.</dd>
+<dt>Renta neta media por persona</dt><dd>Lo que ingresan los hogares que viven en la zona (salarios, pensiones, paro, negocios, alquileres y rentas del capital) después de impuestos y cotizaciones del trabajador, dividido entre todos sus miembros, niños incluidos. Sale de las declaraciones a Hacienda (Atlas de renta del INE).</dd>
+<dt>Zona censal (sección censal)</dt><dd>La unidad más pequeña con datos: barrios o partes de un pueblo, de unos 1.000 a 2.500 habitantes.</dd>
+<dt>Extranjeros europeos / vecinos de África, América o Asia</dt><dd>Según la nacionalidad que recoge el Censo anual de población del INE a 1 de enero de 2025 por zona censal. El INE solo da por zona los principales países y agrupa el resto en «otros países de Europa», así que no se puede separar la Unión Europea: «extranjeros europeos» son los de cualquier país de Europa salvo España, incluidos también Reino Unido, Ucrania y el resto de Europa. Marruecos es el principal país del grupo de África, América o Asia.</dd>
+<dt>Cuadrícula de 1 km</dt><dd>Cada cuadrado del mapa es 1 km² con población. Toma el dato de la zona censal en que cae su centro.</dd>
+<dt>Beneficio contable (resultado contable)</dt><dd>Lo que gana o pierde una sociedad en el año según sus cuentas, sumando las que ganan y las que pierden. Si no se reparte como dividendo, se queda en la empresa.</dd>
+<dt>Sociedades no financieras</dt><dd>Todas las sociedades salvo bancos, cajas, cooperativas de crédito y aseguradoras.</dd>
+<dt>Subsidio y renta agraria</dt><dd>Ayudas para trabajadores eventuales del campo de Andalucía y Extremadura con pocos ingresos que han trabajado un mínimo de jornadas.</dd>
+<dt>Ayudas directas de la PAC</dt><dd>Pagos anuales de la Política Agraria Común por hectárea o explotación, que cobran sobre todo los titulares de las explotaciones. No las cobran los jornaleros.</dd>
+</dl>
+
+<h2>Cómo se ha hecho</h2>
+<p class="src">Renta: INE, Atlas de Distribución de Renta de los Hogares (ADRH), datos de 2024 publicados el 19/10/2026: renta neta media por persona por provincia, municipio y sección censal, renta por fuente de ingreso y porcentaje de población española por sección. Nacionalidad por sección: INE, Censo anual de población a 1 de enero de 2025, «Población por sexo y país de nacionalidad (principales países)» (tablas 66475 Almería a 66453 Sevilla). PIB por habitante 2024: INE, Contabilidad Regional de España, serie 2000-2025 publicada el 16/12/2026 (tablas 82284 y 82285). Las cifras por habitante de otras fuentes se dividen entre la población que resulta de esas dos tablas (Almería 765.770, Huelva 537.253, Granada 942.786). Pensiones y salarios por sector: AEAT, Mercado de trabajo y pensiones en las fuentes tributarias 2024, por provincia de residencia. Beneficio de sociedades: AEAT, Estadística de cuentas anuales no consolidadas del Impuesto sobre Sociedades 2024, principales variables por provincia (resultado contable; sin financieras = total menos «entidades financieras y aseguradoras»). Mayores de 65: INE, tabla 1488 (1/1/2025). Subsidio y renta agraria: Ministerio de Trabajo, Anuario de Estadísticas 2024 (tabla PRD-13, beneficiarios medios). PAC: Junta de Andalucía, referencias del Consejo de Gobierno del 16/12/2025 (pagos acumulados de la campaña 2025, 90 %) y del 17/06/2026 (saldo final, 10 %); la suma por provincias (1.167 M€) queda por debajo del total de 1.278 M€ que da la Junta, así que las cifras son un mínimo. Depósitos: Banco de España, Boletín Estadístico, cuadro 4.28 (depósitos de otros sectores residentes, junio de 2026). Sedes: BORME (BORME-C-2025-3098, BORME-A-2025-182-28, BORME-A-2025-147-41, BORME-A-2025-155-41, BORME-C-2011-38812, BORME-A-2022-45-21). Mapa: cada cuadrícula habitada de la malla de población de 1 km del IECA toma el valor de la sección censal (seccionado de 1/1/2025) en que cae su centro. Elaboración propia.</p>
+<p class="src">Atlas Andaluz · observatorio no oficial. No representa al IECA ni a ninguna administración.</p>
+<p class="src"><a href="../">← Todas las notas de Atlas Andaluz</a></p></main>
+<script src="datos.js"></script>
+<script>(()=>{
+const D=DATOS,cv=document.getElementById('cv'),cx=cv.getContext('2d'),ficha=document.getElementById('ficha');
+const W=5190,H=3000,CORTES=[10000,11000,12000,13500,16000],COL=['#6E2A16','#C4633B','#E5A93B','#F1E2BC','#76C7B7','#1B6B7A'],ETQ=['<10.000 €','10.000-11.000','11.000-12.000','12.000-13.500','13.500-16.000','16.000 € o más'];
+const col=v=>v==null?'#B8C6CD':COL[CORTES.filter(c=>v>=c).length];
+const f=v=>v==null?'sin dato':String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €';
+const fp=v=>v==null?'sin dato':String(v).replace('.',',')+' %';
+document.getElementById('ley').innerHTML=COL.map((c,i)=>`<span><i style="background:${c}"></i>${ETQ[i]}</span>`).join('')+'<span><i style="background:#B8C6CD"></i>sin dato</span>';
+const nombres=Object.keys(D.resumen).sort((a,b)=>a.localeCompare(b,'es'));
+document.getElementById('lista-mun').innerHTML=nombres.map(m=>`<option value="${m}">`).join('');
+const idx=new Map();D.celdas.forEach((c,i)=>{const k=Math.floor(c[0]/10)+','+Math.floor(c[1]/10);(idx.get(k)||idx.set(k,[]).get(k)).push(i)});
+let V={x:0,y:0,w:W,h:H},s=1,ox=0,oy=0,base=null,sel=-1,mun=null,dpr=1;
+const P=(x,y)=>[ox+(x-V.x)*s,oy+(V.y+V.h-y)*s];
+const anillos=(b,fn)=>{for(const k in D.provincias)for(const ring of D.provincias[k]){b.beginPath();ring.forEach(([x,y],i)=>{const[p,q]=P(x,y);i?b.lineTo(p,q):b.moveTo(p,q)});b.closePath();fn()}};
+function dibuja(){
+ const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;
+ s=Math.min(cv.width/V.w,cv.height/V.h);ox=(cv.width-V.w*s)/2;oy=(cv.height-V.h*s)/2;
+ base=document.createElement('canvas');base.width=cv.width;base.height=cv.height;const b=base.getContext('2d');
+ b.fillStyle='#F7F8F9';b.fillRect(0,0,base.width,base.height);
+ anillos(b,()=>{b.fillStyle='#EEF2F4';b.fill()});
+ const t=Math.max(1,10*s),g=t>6?Math.max(.5,t*.06):0;
+ for(const c of D.celdas){const[p,q]=P(c[0],c[1]);if(p<-t||q<-t||p>cv.width+t||q>cv.height+t)continue;b.fillStyle=col(c[2]);b.fillRect(p-t/2+g/2,q-t/2+g/2,t-g,t-g)}
+ b.strokeStyle='rgba(74,96,109,.55)';b.lineWidth=Math.max(.6,dpr*.7);anillos(b,()=>b.stroke());
+ b.font=`600 ${Math.round(11.5*dpr)}px Inter,system-ui,sans-serif`;b.textAlign='center';b.lineJoin='round';
+ for(const[n,[x,y]]of Object.entries(D.capitales)){const[p,q]=P(x,y);b.fillStyle='#0D2430';b.beginPath();b.arc(p,q,2.4*dpr,0,7);b.fill();const yy=n==='Cádiz'?q+16*dpr:q-7*dpr;b.lineWidth=3*dpr;b.strokeStyle='#F7F8F9';b.strokeText(n,p,yy);b.fillText(n,p,yy)}
+ pinta();
+}
+function pinta(){
+ cx.drawImage(base,0,0);const t=Math.max(1,10*s);
+ if(mun!=null){cx.strokeStyle='#E5A93B';cx.lineWidth=Math.max(1.2,t*.14);D.celdas.forEach(c=>{const n=D.municipios[c[4]]||'';if(n.split(' / ').includes(mun)){const[p,q]=P(c[0],c[1]);cx.strokeRect(p-t/2,q-t/2,t,t)}})}
+ if(sel>=0){const c=D.celdas[sel],[p,q]=P(c[0],c[1]),z=Math.max(t+4*dpr,10*dpr);cx.lineWidth=2.5*dpr;cx.strokeStyle='#E5A93B';cx.strokeRect(p-z/2,q-z/2,z,z);cx.lineWidth=1*dpr;cx.strokeStyle='#0D2430';cx.strokeRect(p-z/2-2*dpr,q-z/2-2*dpr,z+4*dpr,z+4*dpr)}
+}
+const aDatos=(ev)=>{const r=cv.getBoundingClientRect();return[V.x+((ev.clientX-r.left)*dpr-ox)/s,V.y+V.h-((ev.clientY-r.top)*dpr-oy)/s]};
+function busca(ev){
+ const[x,y]=aDatos(ev),rad=Math.max(8,(ev.pointerType==='mouse'?6:14)*dpr/s);
+ let best=-1,bd=rad*rad;const gx=Math.floor(x/10),gy=Math.floor(y/10),n=Math.ceil(rad/10);
+ for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)for(const k of idx.get((gx+i)+','+(gy+j))||[]){const c=D.celdas[k],d=(c[0]-x)**2+(c[1]-y)**2;if(d<bd){bd=d;best=k}}
+ return best;
+}
+function muestra(i){
+ sel=i;pinta();if(i<0)return;const c=D.celdas[i],n=D.municipios[c[4]]||'—',m=n.split(' / ')[0],R=D.resumen[m];
+ const pr=R?D.provnom[R[3]]:'';
+ ficha.innerHTML=`<b>${n}</b>${pr?' · '+pr:''}<br>Renta neta media por persona de su zona censal: <b>${f(c[2])}</b> (2024)<br><small>Extranjeros en esa zona (2025): ${fp(c[3])}`+(c[5]!=null?` (europeos ${fp(c[5])}; de África, América o Asia ${fp(c[6])})`:'')+`</small>`+(R&&!n.includes(' / ')?`<br><small>Municipio entero (dato oficial): ${f(R[0])} por persona</small>`:'');
+}
+function zoom(fac,cxD,cyD){const w=Math.min(W,Math.max(250,V.w*fac)),h=w*H/W;cxD=cxD??V.x+V.w/2;cyD=cyD??V.y+V.h/2;V={x:Math.min(W-w,Math.max(0,cxD-w/2)),y:Math.min(H-h,Math.max(0,cyD-h/2)),w,h};cv.style.touchAction=V.w<W?'none':'pan-y';dibuja()}
+// arrastrar para mover (solo con zoom), tocar o pasar el ratón para ver la ficha
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,v:{...V},mov:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+ if(drag&&V.w<W){const dx=(e.clientX-drag.x)*dpr/s,dy=(e.clientY-drag.y)*dpr/s;if(Math.abs(dx)+Math.abs(dy)>3/s*dpr)drag.mov=true;
+  if(drag.mov){V.x=Math.min(W-V.w,Math.max(0,drag.v.x-dx));V.y=Math.min(H-V.h,Math.max(0,drag.v.y+dy));dibuja();return}}
+ if(e.pointerType==='mouse'&&!drag)muestra(busca(e))});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.mov)muestra(busca(e));drag=null});
+cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=aDatos(e);zoom(e.deltaY>0?1.25:0.8,x,y)},{passive:false});
+cv.addEventListener('dblclick',e=>{const[x,y]=aDatos(e);zoom(0.5,x,y)});
+document.getElementById('z-mas').onclick=()=>zoom(0.5,sel>=0?D.celdas[sel][0]:undefined,sel>=0?D.celdas[sel][1]:undefined);
+document.getElementById('z-menos').onclick=()=>zoom(2);
+document.getElementById('z-todo').onclick=()=>{V={x:0,y:0,w:W,h:H};cv.style.touchAction='pan-y';dibuja()};
+document.getElementById('busca').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase(),k=nombres.find(m=>m.toLowerCase()===v);mun=k||null;sel=-1;
+ if(k){const cs=D.celdas.filter(c=>(D.municipios[c[4]]||'').split(' / ').includes(k));const xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);let w=Math.max(400,(x1-x0)*1.6,(y1-y0)*1.6*W/H);w=Math.min(W,w);
+  V.w=w;V.h=w*H/W;zoom(1,(x0+x1)/2,(y0+y1)/2);
+  const R=D.resumen[k];ficha.innerHTML=`<b>${k}</b> · ${D.provnom[R[3]]}<br>Renta neta media por persona: <b>${f(R[0])}</b> (2024)<br><small>${R[2].toLocaleString('es-ES')} habitantes; extranjeros en 2025, ${fp(R[1])}`+(R[4]!=null?` (europeos ${fp(R[4])}; de África, América o Asia ${fp(R[5])})`:'')+`. Sus cuadrículas, con borde ámbar; toca una para ver su dato.</small>`}else pinta()});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(dibuja,150)});dibuja();
+})();
+</script>
+</body></html>
