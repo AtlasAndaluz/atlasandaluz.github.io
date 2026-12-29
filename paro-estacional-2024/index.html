@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El paro de temporada por zonas en Andalucía, 2024</title>
+<meta name="claude:search" content="Nota de datos sobre el paro registrado de temporada en Andalucía: cuánto sube y baja dentro del año en cada zona de 1 km. Mapa interactivo con buscador de municipio, gráficos de líneas y barras, tabla de municipios y glosario. Estilo de informe periodístico de datos.">
+<meta name="description" content="Dónde sube y baja el paro registrado según la época del año: costa y olivar, por cuadrículas de 1 km, con fuente y método.">
+<meta property="og:title" content="Dónde el paro sube y baja con las campañas">
+<meta property="og:description" content="Paro registrado de temporada en Andalucía por cuadrículas de 1 km, 2018-2024. Atlas Andaluz, observatorio no oficial.">
+<meta property="og:image" content="https://atlasandaluz.github.io/paro-estacional-2024/tarjeta.png"><meta property="og:url" content="https://atlasandaluz.github.io/paro-estacional-2024/"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://atlasandaluz.github.io/paro-estacional-2024/tarjeta.png"><meta name="twitter:site" content="@AtlasAndaluz">
+<link rel="icon" href="../avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fc3cf);--card:light-dark(#ffffff,#0c3242);--acc:#ff2e7e;--bar:light-dark(#06222e,#dff1f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 48px}
+h1,h2{font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:24px;margin-top:36px}
+.lead{font-size:18px;max-width:68ch;color:var(--soft)}
+figure{margin:20px 0;background:#fff;border-radius:6px;overflow:hidden}figure img{width:100%;display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:22px 0}
+.kpis div{background:var(--card);padding:16px 18px;border-radius:6px}
+.kpis b{display:block;font:700 38px/1.1 "Space Grotesk",sans-serif}.kpis span{font-size:14px;color:var(--soft)}
+.row{display:grid;grid-template-columns:9.5em 1fr;gap:6px 12px;align-items:center;margin:8px 0;font-size:15px}
+.trk{position:relative;height:30px}.b{position:absolute;left:0;height:13px;border-radius:0 4px 4px 0}
+.b.o{top:0;background:var(--soft);opacity:.45}.b.n{top:15px;background:var(--acc)}
+.trk i{position:absolute;font-style:normal;font-size:12.5px;left:calc(var(--w) + 6px)}
+.trk i.o{top:-2px}.trk i.n{top:13px;font-weight:600}
+.legend{font-size:13px;color:var(--soft)}.legend em{display:inline-block;width:12px;height:10px;margin:0 4px 0 12px;font-style:normal}
+p,li{max-width:70ch}small,.src{font-size:13.5px;color:var(--soft)}
+.mapa-i{background:#F7F8F9;color:#0D2430;border-radius:6px;padding:12px;margin:16px 0}
+.mapa-i input{width:100%;max-width:360px;font:15px Inter,system-ui,sans-serif;padding:8px 10px;border:1px solid #B8C6CD;border-radius:5px;background:#fff;color:#0D2430}
+.zoom{display:flex;gap:6px;margin-top:8px}.zoom button{font:600 15px Inter,system-ui,sans-serif;min-width:38px;height:34px;padding:0 10px;border:1px solid #B8C6CD;border-radius:5px;background:#fff;color:#0D2430;cursor:pointer}
+.lienzo{position:relative;width:100%;aspect-ratio:519/300;margin-top:10px;touch-action:pan-y}
+.lienzo canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.leyenda-i{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:#4A606D;margin-top:6px}
+.leyenda-i span{display:inline-flex;align-items:center;gap:4px}.leyenda-i i{width:14px;height:10px;display:inline-block}
+.ficha{margin-top:10px;background:#fff;border-left:4px solid #E5A93B;padding:10px 12px;font-size:15px;min-height:3.2em;border-radius:0 5px 5px 0}
+.ficha b{font-weight:600}.ficha small{color:#4A606D;font-size:13px}
+</style>
+<style>@media(max-width:600px){main table{font-size:12.5px;table-layout:auto}main td,main th{padding:5px 3px!important}}table{border-collapse:collapse;font-size:14.5px;margin:12px 0;width:100%;max-width:760px}td,th{padding:6px 8px;border-bottom:1px solid color-mix(in srgb,var(--soft) 30%,transparent);text-align:left}th{font-weight:600}td:nth-child(3){font-weight:600}</style></head><body><main>
+<p class="src" style="margin:0 0 8px;font-weight:600">Paro #2</p>
+<h1>Dónde el paro sube y baja con las campañas</h1>
+<p class="lead">En buena parte de Andalucía el paro registrado apenas cambia a lo largo del año. En otras zonas da saltos de 5, 8 o 10 puntos entre una estación y otra, y lo hace con dos calendarios opuestos: la costa tiene su peor momento en invierno y el olivar en verano. Unas 800.000 personas viven en zonas con ese vaivén.</p>
+<div class="kpis">
+<div><b>2,7 puntos</b><span>vaivén medio del paro registrado dentro de 2024 en las zonas de Andalucía</span></div>
+<div><b>800.000</b><span>personas viven en zonas con un vaivén de 5 puntos o más (9 de cada 100 activos)</span></div>
+<div><b>26,5 %</b><span>de los activos de Huelva viven en esas zonas, la provincia con más</span></div>
+<div><b>25 % → 9 %</b><span>activos en zonas con vaivén de 5 puntos o más, 2019 frente a 2024</span></div>
+</div>
+<figure><img src="mapa.png" alt="Mapa de Andalucía en cuadrículas de 1 km coloreadas por la diferencia, en puntos, entre el trimestre con más y con menos paro registrado en 2024. Los tonos oscuros se concentran en la costa de Huelva y Cádiz, el Condado de Huelva, Isla Mayor, la costa de Granada y Almería y zonas del olivar de Jaén."></figure>
+
+<h2>Busca tu zona</h2>
+<p>Toca una cuadrícula (o pasa el ratón) para ver su vaivén y su paro registrado a 1 de enero y a 1 de julio de 2024. Escribe tu municipio para acercar el mapa; con + y − amplías y, con el mapa ampliado, puedes arrastrarlo.</p>
+<div class="mapa-i">
+<input id="busca" list="lista-mun" placeholder="Escribe un municipio…" autocomplete="off" aria-label="Buscar municipio">
+<datalist id="lista-mun"></datalist>
+<div class="zoom"><button id="z-mas" aria-label="Acercar">+</button><button id="z-menos" aria-label="Alejar">−</button><button id="z-todo">Toda Andalucía</button></div>
+<div class="lienzo"><canvas id="cv" aria-label="Mapa interactivo de Andalucía por cuadrículas de 1 km con el vaivén del paro registrado en 2024"></canvas></div>
+<div class="leyenda-i" id="ley"></div>
+<div class="ficha" id="ficha">Toca o pasa el ratón por el mapa.</div>
+</div>
+<p class="src">Cada cuadrícula toma el valor de la sección censal en que cae su centro. Cuando una cuadrícula cae entre dos municipios se muestran ambos. El dato «municipio» suma todas sus cuadrículas y es aproximado.</p>
+
+<h2>Dos calendarios opuestos</h2>
+<p>En la costa el paro sube en invierno, cuando cierran hoteles, chiringuitos y campañas de pesca y de verano, y baja en julio. En Barbate pasa del 31,8 % el 1 de enero al 20,9 % el 1 de julio. En el olivar ocurre al revés: la recogida de la aceituna (de diciembre a febrero) deja el paro en mínimos en enero, y el verano lo dispara. En Jódar, del 14,7 % en enero al 23,0 % en julio. La media andaluza apenas se mueve (19,3 % y 18,2 %) porque los dos calendarios se compensan.</p>
+<figure><img src="calendarios.png" alt="Gráfico de líneas del paro registrado a 1 de enero, abril, julio y octubre de 2024: Barbate baja de 31,8 % a 20,9 % y sube a 22,6 %; Jódar sube de 14,7 % a 23,0 % y baja a 16,5 %; Andalucía pasa de 19,3 % a 18,0 %."></figure>
+<p>Entre los municipios de más de 5.000 habitantes, los de mayor vaivén en 2024:</p>
+<table><tr><th>Municipio</th><th>Provincia</th><th>Vaivén (puntos)</th><th>Peor trimestre</th><th>Mejor trimestre</th></tr><tr><td>Barbate</td><td>Cádiz</td><td>10,9</td><td>enero (31,8 %)</td><td>julio (20,9 %)</td></tr><tr><td>Isla Mayor</td><td>Sevilla</td><td>9,1</td><td>enero (25,1 %)</td><td>julio (15,9 %)</td></tr><tr><td>Chipiona</td><td>Cádiz</td><td>8,4</td><td>enero (28,9 %)</td><td>julio (20,5 %)</td></tr><tr><td>Jódar</td><td>Jaén</td><td>8,4</td><td>julio (23,0 %)</td><td>enero (14,7 %)</td></tr><tr><td>Casariche</td><td>Sevilla</td><td>7,5</td><td>abril (27,4 %)</td><td>octubre (19,9 %)</td></tr><tr><td>Punta Umbría</td><td>Huelva</td><td>7,4</td><td>enero (25,5 %)</td><td>julio (18,1 %)</td></tr><tr><td>Ayamonte</td><td>Huelva</td><td>7,1</td><td>enero (21,0 %)</td><td>julio (13,9 %)</td></tr><tr><td>Vejer de la Frontera</td><td>Cádiz</td><td>6,8</td><td>enero (25,0 %)</td><td>julio (18,1 %)</td></tr><tr><td>Bollullos Par del Condado</td><td>Huelva</td><td>6,7</td><td>enero (22,0 %)</td><td>abril (15,3 %)</td></tr><tr><td>Almonte</td><td>Huelva</td><td>6,6</td><td>enero (17,3 %)</td><td>abril (10,7 %)</td></tr><tr><td>Conil de la Frontera</td><td>Cádiz</td><td>6,4</td><td>enero (19,2 %)</td><td>julio (12,8 %)</td></tr><tr><td>Isla Cristina</td><td>Huelva</td><td>6,3</td><td>enero (21,1 %)</td><td>julio (14,7 %)</td></tr></table>
+<p class="src">La mayoría siguen el calendario de la costa (peor en enero). Jódar, Nueva Carteya y Porcuna siguen el del olivar (peor en julio). Casariche, Pedrera y Puerto Serrano tienen el peor momento en abril, tras la campaña de invierno.</p>
+
+<h2>Dónde pesa más</h2>
+<p>De cada 100 personas con actividad registrada en Andalucía, 9 viven en zonas con un vaivén de 5 puntos o más. Huelva destaca (26,5 %), por su costa y el Condado; le siguen Cádiz (14,7 %) y Jaén (11,9 %). En Córdoba son el 3,8 %. En 64 de cada 100 de esos casos, el peor momento del año es enero; en 21, abril; en 14, julio u octubre.</p>
+<figure><img src="provincias.png" alt="Barras por provincia del porcentaje de activos registrados en zonas con un vaivén del paro de 5 puntos o más en 2024: Huelva 26,5 %, Cádiz 14,7 %, Jaén 11,9 %, Málaga 7,6 %, Almería y Sevilla 5,5 %, Granada 4,5 %, Córdoba 3,8 %; Andalucía 8,7 %."></figure>
+
+<h2>El vaivén medido se ha encogido desde 2022</h2>
+<p>En 2018 y 2019, una de cada cuatro personas activas vivía en zonas con un vaivén de 5 puntos o más. En 2023 era el 10,8 % y en 2024 el 8,7 %. 2020 y 2021 no sirven de comparación: la pandemia, los cierres y los ERTE movieron el paro fuera de todo calendario.</p>
+<figure><img src="serie.png" alt="Barras por año del porcentaje de activos en zonas con un vaivén del paro de 5 puntos o más: 24,0 % en 2018, 25,0 % en 2019, 57,7 % en 2020 y 62,7 % en 2021 (pandemia, en gris), 24,4 % en 2022, 10,8 % en 2023 y 8,7 % en 2024."></figure>
+<p>El cambio coincide con la reforma laboral de 2022 (en vigor desde el 30 de marzo de ese año), que limitó los contratos temporales: muchos trabajos de temporada pasaron a contratos fijos discontinuos. Quien tiene ese contrato y está entre campañas puede inscribirse como demandante, pero no cuenta como parado registrado. Así que parte del descenso puede ser de medida y no de menos paro real entre campañas. Es una pista, no una causa demostrada: para separarlo haría falta el número de fijos discontinuos inactivos por zona, que esta fuente no da.</p>
+
+<h2>Qué sugiere para la política pública</h2>
+<ul>
+<li>Un plan de empleo o de formación diseñado con la media anual llega tarde a estos pueblos. Lo útil es el calendario de cada comarca: formar y recolocar entre campañas, no a la vez que la campaña.</li>
+<li>Costa y olivar tienen huecos complementarios (el olivar necesita gente en invierno, la costa en verano). Es una pista para la intermediación entre comarcas, no una prueba de que funcione.</li>
+<li>El paro registrado ya no mide bien la temporada desde 2022. Para seguirla haría falta publicar por zona a los fijos discontinuos sin actividad.</li>
+</ul>
+
+<h2>Glosario</h2>
+<dl>
+<dt><b>Zona censal (sección censal)</b></dt><dd>La unidad más pequeña con datos oficiales. La define el INE y tiene entre 1.000 y 2.500 habitantes. En una ciudad, un barrio suele tener varias; en un pueblo pequeño, una sola puede ser el pueblo entero.</dd>
+<dt><b>Paro registrado</b></dt><dd>Personas inscritas en el servicio de empleo como demandantes sin trabajo. No es la tasa de paro de la EPA, que sale de una encuesta.</dd>
+<dt><b>Tasa de paro registrado</b></dt><dd>Parados registrados por cada 100 personas con actividad registrada (afiliados en alta, mutualistas y los propios parados registrados).</dd>
+<dt><b>Vaivén</b></dt><dd>Diferencia, en puntos, entre el trimestre con más paro registrado y el trimestre con menos del mismo año (datos a 1 de enero, abril, julio y octubre). Si una zona pasa del 30 % al 20 %, su vaivén es de 10 puntos.</dd>
+<dt><b>Fijo discontinuo</b></dt><dd>Contrato indefinido para trabajos que se repiten por temporadas. Entre una campaña y la siguiente la persona no trabaja, pero no se cuenta como parado registrado.</dd>
+<dt><b>Activos registrados</b></dt><dd>Personas de 16 a 64 años afiliadas a la Seguridad Social, mutualistas o inscritas como paradas. Se usan para pesar cada zona.</dd>
+<dt><b>Cuadrícula de 1 km</b></dt><dd>Celda de la malla de población del IECA. Cada una toma el valor de la zona censal en la que cae su centro; solo se dibujan las habitadas.</dd>
+</dl>
+<style>dl{max-width:70ch}dt{margin-top:12px}dd{margin:2px 0 0;opacity:.8}</style>
+
+<h2>Cómo se ha hecho</h2>
+<p class="src">Fuente: IECA, Indicadores Trimestrales de Actividad Económica de la Población de Andalucía (ITAEPA), tasas por sección censal a 1 de enero, abril, julio y octubre de 2018 a 2024 y a 1 de enero de 2025, actualizados el 15/12/2026 (fecha oficial de la ficha del IECA); malla de población de 1 km del IECA. Elaboración propia. <b>De sección a cuadrícula:</b> cada cuadrícula habitada toma la tasa de la sección censal en que cae su centro, con el seccionado de cada año. <b>Activos:</b> población de 16 a 64 años de la cuadrícula × tasa de actividad registrada de su sección en cada fecha; se usa para pesar las medias y los porcentajes. <b>Vaivén:</b> tasa máxima menos tasa mínima de las cuatro fechas del año en cada cuadrícula. Incluye también la tendencia dentro del año (en 2024 el paro andaluz bajó 1,3 puntos de enero a octubre), así que es un máximo del efecto de temporada. <b>Municipios:</b> tasa ponderada por activos de sus cuadrículas en cada fecha. «800.000 personas» es la población de la malla en las cuadrículas con vaivén de 5 puntos o más (798.722). El IECA acota los valores extremos de cada sección (percentiles 0,5 y 99,5). En municipios pequeños unas decenas de personas mueven mucho la tasa. [Metodología] La definición de paro registrado no cambia en la serie, pero desde la reforma laboral de 2022 hay muchos más fijos discontinuos, que entre campañas no se cuentan como parados: el vaivén de 2023-2024 no es del todo comparable con el de 2018-2019. Próximas publicaciones relacionadas: paro registrado de diciembre (Ministerio de Trabajo, 5/1/2027) y EPA del cuarto trimestre (INE, 29/1/2027), de toda Andalucía; no cambian estos datos por zona.</p>
+<p class="src">Atlas Andaluz · observatorio no oficial. No representa al IECA ni a ninguna administración.</p>
+<p class="src"><a href="../">← Todas las notas de Atlas Andaluz</a></p></main>
+<script src="datos.js"></script>
+<script>(()=>{
+const D=DATOS,cv=document.getElementById('cv'),cx=cv.getContext('2d'),ficha=document.getElementById('ficha');
+const W=5190,H=3000,CORTES=[1,2,3,5,8],COL=['#C9E7E0','#8FCFC1','#4FAE9F','#2A8A87','#1B6B7A','#0D3B49'],ETQ=['<1 punto','1-2','2-3','3-5','5-8','8 o más'];
+const col=v=>v==null?'#B8C6CD':COL[CORTES.filter(c=>v>=c).length];
+const f=v=>v==null?'sin dato':v.toFixed(1).replace('.',',')+' %';const fp=v=>v==null?'sin dato':v.toFixed(1).replace('.',',')+' puntos';
+document.getElementById('ley').innerHTML=COL.map((c,i)=>`<span><i style="background:${c}"></i>${ETQ[i]}</span>`).join('')+'<span><i style="background:#B8C6CD"></i>sin dato</span>';
+const nombres=Object.keys(D.resumen).sort((a,b)=>a.localeCompare(b,'es'));
+document.getElementById('lista-mun').innerHTML=nombres.map(m=>`<option value="${m}">`).join('');
+const idx=new Map();D.celdas.forEach((c,i)=>{const k=Math.floor(c[0]/10)+','+Math.floor(c[1]/10);(idx.get(k)||idx.set(k,[]).get(k)).push(i)});
+let V={x:0,y:0,w:W,h:H},s=1,ox=0,oy=0,base=null,sel=-1,mun=null,dpr=1;
+const P=(x,y)=>[ox+(x-V.x)*s,oy+(V.y+V.h-y)*s];
+const anillos=(b,fn)=>{for(const k in D.provincias)for(const ring of D.provincias[k]){b.beginPath();ring.forEach(([x,y],i)=>{const[p,q]=P(x,y);i?b.lineTo(p,q):b.moveTo(p,q)});b.closePath();fn()}};
+function dibuja(){
+ const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;
+ s=Math.min(cv.width/V.w,cv.height/V.h);ox=(cv.width-V.w*s)/2;oy=(cv.height-V.h*s)/2;
+ base=document.createElement('canvas');base.width=cv.width;base.height=cv.height;const b=base.getContext('2d');
+ b.fillStyle='#F7F8F9';b.fillRect(0,0,base.width,base.height);
+ anillos(b,()=>{b.fillStyle='#E3E9EC';b.fill()});
+ const t=Math.max(1,10*s),g=t>6?Math.max(.5,t*.06):0;
+ for(const c of D.celdas){const[p,q]=P(c[0],c[1]);if(p<-t||q<-t||p>cv.width+t||q>cv.height+t)continue;b.fillStyle=col(c[2]);b.fillRect(p-t/2+g/2,q-t/2+g/2,t-g,t-g)}
+ b.strokeStyle='rgba(74,96,109,.55)';b.lineWidth=Math.max(.6,dpr*.7);anillos(b,()=>b.stroke());
+ b.font=`600 ${Math.round(11.5*dpr)}px Inter,system-ui,sans-serif`;b.textAlign='center';b.lineJoin='round';
+ for(const[n,[x,y]]of Object.entries(D.capitales)){const[p,q]=P(x,y);b.fillStyle='#0D2430';b.beginPath();b.arc(p,q,2.4*dpr,0,7);b.fill();const yy=n==='Cádiz'?q+16*dpr:q-7*dpr;b.lineWidth=3*dpr;b.strokeStyle='#F7F8F9';b.strokeText(n,p,yy);b.fillText(n,p,yy)}
+ pinta();
+}
+function pinta(){
+ cx.drawImage(base,0,0);const t=Math.max(1,10*s);
+ if(mun!=null){cx.strokeStyle='#E5A93B';cx.lineWidth=Math.max(1.2,t*.14);D.celdas.forEach(c=>{const n=D.municipios[c[5]]||'';if(n.split(' / ').includes(mun)){const[p,q]=P(c[0],c[1]);cx.strokeRect(p-t/2,q-t/2,t,t)}})}
+ if(sel>=0){const c=D.celdas[sel],[p,q]=P(c[0],c[1]),z=Math.max(t+4*dpr,10*dpr);cx.lineWidth=2.5*dpr;cx.strokeStyle='#E5A93B';cx.strokeRect(p-z/2,q-z/2,z,z);cx.lineWidth=1*dpr;cx.strokeStyle='#0D2430';cx.strokeRect(p-z/2-2*dpr,q-z/2-2*dpr,z+4*dpr,z+4*dpr)}
+}
+const aDatos=(ev)=>{const r=cv.getBoundingClientRect();return[V.x+((ev.clientX-r.left)*dpr-ox)/s,V.y+V.h-((ev.clientY-r.top)*dpr-oy)/s]};
+function busca(ev){
+ const[x,y]=aDatos(ev),rad=Math.max(8,(ev.pointerType==='mouse'?6:14)*dpr/s);
+ let best=-1,bd=rad*rad;const gx=Math.floor(x/10),gy=Math.floor(y/10),n=Math.ceil(rad/10);
+ for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)for(const k of idx.get((gx+i)+','+(gy+j))||[]){const c=D.celdas[k],d=(c[0]-x)**2+(c[1]-y)**2;if(d<bd){bd=d;best=k}}
+ return best;
+}
+function muestra(i){
+ sel=i;pinta();if(i<0)return;const c=D.celdas[i],n=D.municipios[c[5]]||'—',m=n.split(' / ')[0],R=D.resumen[m];
+ const pr=R?D.provnom[R[5]]:'';ficha.innerHTML=`<b>${n}</b>${pr?' · '+pr:''}<br>Vaivén del paro registrado en 2024 en esta cuadrícula: <b>${fp(c[2])}</b><br><small>1 de enero: ${f(c[3])} · 1 de julio: ${f(c[4])}</small>`+(R&&!n.includes(' / ')?`<br><small>Municipio entero (aprox.): ene ${f(R[1])}, abr ${f(R[2])}, jul ${f(R[3])}, oct ${f(R[4])}; vaivén ${fp(R[0])}</small>`:'');
+}
+function zoom(fac,cxD,cyD){const w=Math.min(W,Math.max(250,V.w*fac)),h=w*H/W;cxD=cxD??V.x+V.w/2;cyD=cyD??V.y+V.h/2;V={x:Math.min(W-w,Math.max(0,cxD-w/2)),y:Math.min(H-h,Math.max(0,cyD-h/2)),w,h};cv.style.touchAction=V.w<W?'none':'pan-y';dibuja()}
+// arrastrar para mover (solo con zoom), tocar o pasar el ratón para ver la ficha
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,v:{...V},mov:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+ if(drag&&V.w<W){const dx=(e.clientX-drag.x)*dpr/s,dy=(e.clientY-drag.y)*dpr/s;if(Math.abs(dx)+Math.abs(dy)>3/s*dpr)drag.mov=true;
+  if(drag.mov){V.x=Math.min(W-V.w,Math.max(0,drag.v.x-dx));V.y=Math.min(H-V.h,Math.max(0,drag.v.y+dy));dibuja();return}}
+ if(e.pointerType==='mouse'&&!drag)muestra(busca(e))});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.mov)muestra(busca(e));drag=null});
+cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=aDatos(e);zoom(e.deltaY>0?1.25:0.8,x,y)},{passive:false});
+cv.addEventListener('dblclick',e=>{const[x,y]=aDatos(e);zoom(0.5,x,y)});
+document.getElementById('z-mas').onclick=()=>zoom(0.5,sel>=0?D.celdas[sel][0]:undefined,sel>=0?D.celdas[sel][1]:undefined);
+document.getElementById('z-menos').onclick=()=>zoom(2);
+document.getElementById('z-todo').onclick=()=>{V={x:0,y:0,w:W,h:H};cv.style.touchAction='pan-y';dibuja()};
+document.getElementById('busca').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase(),k=nombres.find(m=>m.toLowerCase()===v);mun=k||null;sel=-1;
+ if(k){const cs=D.celdas.filter(c=>(D.municipios[c[5]]||'').split(' / ').includes(k));const xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);let w=Math.max(400,(x1-x0)*1.6,(y1-y0)*1.6*W/H);w=Math.min(W,w);
+  V.w=w;V.h=w*H/W;zoom(1,(x0+x1)/2,(y0+y1)/2);
+  const R=D.resumen[k];ficha.innerHTML=`<b>${k}</b> · ${D.provnom[R[5]]}<br>Paro registrado 2024 (aprox.): ene ${f(R[1])}, abr ${f(R[2])}, jul ${f(R[3])}, oct ${f(R[4])}<br>Vaivén: <b>${fp(R[0])}</b> <small>(cuadrículas con borde ámbar)</small>`}else pinta()});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(dibuja,150)});dibuja();
+})();
+</script>
+</body></html>

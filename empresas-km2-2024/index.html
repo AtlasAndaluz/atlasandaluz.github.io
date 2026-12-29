@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La mitad de los locales de sociedades de Andalucía cabe en 287 km²</title>
+<meta name="description" content="Dónde están los establecimientos de sociedades en Andalucía, km² a km²: polígonos, solares libres, costa e interior y zonas sin ninguno. Mapa interactivo con buscador de municipio.">
+<meta property="og:title" content="La mitad de los locales de sociedades de Andalucía cabe en 287 km²">
+<meta property="og:description" content="Establecimientos, polígonos, solares y puestos de trabajo por cuadrículas de 1 km. Atlas Andaluz, observatorio no oficial.">
+<meta property="og:image" content="https://atlasandaluz.github.io/empresas-km2-2024/tarjeta.png"><meta property="og:url" content="https://atlasandaluz.github.io/empresas-km2-2024/"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://atlasandaluz.github.io/empresas-km2-2024/tarjeta.png"><meta name="twitter:site" content="@AtlasAndaluz">
+<link rel="icon" href="../avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fc3cf);--card:light-dark(#ffffff,#0c3242);--acc:#ff2e7e;--bar:light-dark(#06222e,#dff1f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 48px}
+h1,h2{font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:24px;margin-top:36px}
+.lead{font-size:18px;max-width:68ch;color:var(--soft)}
+figure{margin:20px 0;background:#fff;border-radius:6px;overflow:hidden}figure img{width:100%;display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:22px 0}
+.kpis div{background:var(--card);padding:16px 18px;border-radius:6px}
+.kpis b{display:block;font:700 38px/1.1 "Space Grotesk",sans-serif}.kpis span{font-size:14px;color:var(--soft)}
+.row{display:grid;grid-template-columns:9.5em 1fr;gap:6px 12px;align-items:center;margin:8px 0;font-size:15px}
+.trk{position:relative;height:30px}.b{position:absolute;left:0;height:13px;border-radius:0 4px 4px 0}
+.b.o{top:0;background:var(--soft);opacity:.45}.b.n{top:15px;background:var(--acc)}
+.trk i{position:absolute;font-style:normal;font-size:12.5px;left:calc(var(--w) + 6px)}
+.trk i.o{top:-2px}.trk i.n{top:13px;font-weight:600}
+.legend{font-size:13px;color:var(--soft)}.legend em{display:inline-block;width:12px;height:10px;margin:0 4px 0 12px;font-style:normal}
+p,li{max-width:70ch}small,.src{font-size:13.5px;color:var(--soft)}
+.mapa-i{background:#F7F8F9;color:#0D2430;border-radius:6px;padding:12px;margin:16px 0}
+.mapa-i input{width:100%;max-width:360px;font:15px Inter,system-ui,sans-serif;padding:8px 10px;border:1px solid #B8C6CD;border-radius:5px;background:#fff;color:#0D2430}
+.zoom{display:flex;gap:6px;margin-top:8px}.zoom button{font:600 15px Inter,system-ui,sans-serif;min-width:38px;height:34px;padding:0 10px;border:1px solid #B8C6CD;border-radius:5px;background:#fff;color:#0D2430;cursor:pointer}
+.lienzo{position:relative;width:100%;aspect-ratio:519/300;margin-top:10px;touch-action:pan-y}
+.lienzo canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.leyenda-i{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:#4A606D;margin-top:6px}
+.leyenda-i span{display:inline-flex;align-items:center;gap:4px}.leyenda-i i{width:14px;height:10px;display:inline-block}
+.ficha{margin-top:10px;background:#fff;border-left:4px solid #E5A93B;padding:10px 12px;font-size:15px;min-height:3.2em;border-radius:0 5px 5px 0}
+.ficha b{font-weight:600}.ficha small{color:#4A606D;font-size:13px}
+
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:13.5px;margin:12px 0;width:100%}th,td{padding:6px 5px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--soft) 30%,transparent)}th:first-child,td:first-child{text-align:left}
+tr.d td{font-weight:600}
+.serie{font:600 14px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+dl.glos dt{font-weight:600;margin-top:10px}dl.glos dd{margin:2px 0 0;max-width:70ch}
+.pend{border-left:4px solid #C4633B;background:var(--card);padding:10px 14px;font-size:15px}
+</style></head><body><main>
+<p class="serie">Empresas #1</p>
+<h1>La mitad de los locales de sociedades y entidades de Andalucía cabe en 287 km²</h1>
+<p class="lead">Andalucía tiene unos 87.600 km². Hemos situado en ellos 288.098 establecimientos de sociedades y entidades (tiendas, oficinas, fábricas, naves, colegios…) a 1 de enero de 2024. La mitad está en 287 km² y el 80 %, en 1.188. No se cuentan los autónomos, así que este es el mapa de las sociedades y entidades, no de toda la actividad.</p>
+<div class="kpis">
+<div><b>287 km²</b><span>reúnen la mitad de los establecimientos de sociedades y entidades</span></div>
+<div><b>40,1 %</b><span>de las fábricas y talleres está dentro de un polígono</span></div>
+<div><b>2.678 ha</b><span>de solares sin construir en polígonos ya terminados</span></div>
+<div><b>1,7 %</b><span>de la población vive en un km² sin ningún establecimiento de sociedades</span></div>
+</div>
+<figure><img src="mapa.png" alt="Mapa de Andalucía en cuadrículas de 1 km² con el número de establecimientos de sociedades a 1 de enero de 2024. Se concentran en las capitales, la bahía de Cádiz, el Campo de Gibraltar, la Costa del Sol, el Poniente almeriense y el valle del Guadalquivir."></figure>
+
+<h2>Busca tu municipio</h2>
+<p>Toca una cuadrícula (o pasa el ratón) para ver sus establecimientos, sus puestos de trabajo y sus vecinos. Escribe tu municipio para acercar el mapa y ver su resumen; con + y − amplías y, ampliado, puedes arrastrarlo.</p>
+<div class="mapa-i">
+<input id="busca" list="lista-mun" placeholder="Escribe un municipio…" autocomplete="off" aria-label="Buscar municipio">
+<datalist id="lista-mun"></datalist>
+<div class="zoom"><button id="z-mas" aria-label="Acercar">+</button><button id="z-menos" aria-label="Alejar">−</button><button id="z-todo">Toda Andalucía</button></div>
+<div class="lienzo"><canvas id="cv" aria-label="Mapa interactivo de Andalucía por cuadrículas de 1 km con los establecimientos de sociedades"></canvas></div>
+<div class="leyenda-i" id="ley"></div>
+<div class="ficha" id="ficha">Toca o pasa el ratón por el mapa.</div>
+</div>
+<p class="src">Establecimientos a 1/1/2024, sin autónomos. En gris, km² sin vecinos ni establecimientos. El resumen del municipio cuenta los establecimientos situados en él; una cuadrícula puede repartirse entre varios municipios.</p>
+
+<h2>1. Mucha actividad en muy poco suelo</h2>
+<p>De los 288.098 establecimientos, la mitad se reparte en 287 cuadrículas de 1 km² y el 80 % en 1.188. En total hay alguno en 9.026 km². De ellos, 1.836 no tienen vecinos: suman 9.158 establecimientos, el 3,2 %.</p>
+
+<h2>2. Vecinos sin ningún local de sociedades cerca</h2>
+<p>En 8.651 de los 15.841 km² habitados no hay ningún establecimiento de sociedades. Son más de la mitad, pero están muy poco poblados: 143.307 vecinos, el 1,7 % de la población; la mitad de esas cuadrículas tiene 5 vecinos o menos. De ellos, 19.853 tienen a más de 2 km la cuadrícula con actividad más cercana y 1.361, a más de 5. Puede haber autónomos, que este recuento no incluye.</p>
+<figure><img src="sin_empresas.png" alt="Mapa de los km² habitados según tengan o no establecimientos de sociedades. Los que no tienen dominan en la Axarquía, la Alpujarra, el norte de Almería, el poniente granadino y las sierras."></figure>
+<div class="tw"><table><tr><th>Provincia</th><th>Km² con vecinos y sin establecimientos</th><th>Vecinos</th></tr><tr><td>Almería</td><td>1.437</td><td>21.091</td></tr><tr><td>Cádiz</td><td>844</td><td>19.219</td></tr><tr><td>Córdoba</td><td>801</td><td>14.675</td></tr><tr><td>Granada</td><td>1.319</td><td>16.482</td></tr><tr><td>Huelva</td><td>799</td><td>10.892</td></tr><tr><td>Jaén</td><td>682</td><td>11.100</td></tr><tr><td>Málaga</td><td>1.814</td><td>33.613</td></tr><tr><td>Sevilla</td><td>955</td><td>16.235</td></tr><tr class=d><td>Andalucía</td><td>8.651</td><td>143.307</td></tr></table></div>
+
+<h2>3. El 66 % de las empresas es de personas físicas</h2>
+<p>El mapa anterior no recoge a las personas físicas, pero el Directorio sí dice de quién es cada empresa en cada municipio. A 1 de enero de 2025, 433.295 de las 654.888 empresas andaluzas (66,2 %) son de una persona física. Son las que tienen su sede en un municipio andaluz: el IECA cuenta 671.478 al sumar 16.590 del resto de España con actividad aquí. Las personas físicas son mayoría en 770 de los 785 municipios. Entre las grandes ciudades la excepción es Marbella, con un 46,1 %. Persona física y autónomo no son exactamente lo mismo: hay personas con actividad, sobre todo agraria, que no cotizan como autónomos, y autónomos que trabajan a través de una sociedad. El resto de empresas son sociedades, comunidades de bienes, asociaciones y otras entidades.</p>
+<figure><img src="personas.png" alt="Mapa municipal del porcentaje de empresas de personas físicas a 1 de enero de 2025. Los valores más altos están en la provincia de Jaén y los más bajos en Marbella, Torremolinos y algunos municipios de Almería."></figure>
+<div class="tw"><table><tr><th>Provincia</th><th>Empresas</th><th>De personas físicas</th><th>%</th></tr><tr><td>Almería</td><td>68.779</td><td>48.880</td><td>71,1 %</td></tr><tr><td>Cádiz</td><td>71.392</td><td>48.316</td><td>67,7 %</td></tr><tr><td>Córdoba</td><td>61.756</td><td>41.373</td><td>67,0 %</td></tr><tr><td>Granada</td><td>74.424</td><td>51.868</td><td>69,7 %</td></tr><tr><td>Huelva</td><td>31.243</td><td>20.575</td><td>65,9 %</td></tr><tr><td>Jaén</td><td>54.392</td><td>42.198</td><td>77,6 %</td></tr><tr><td>Málaga</td><td>153.864</td><td>94.639</td><td>61,5 %</td></tr><tr><td>Sevilla</td><td>139.038</td><td>85.446</td><td>61,5 %</td></tr><tr class=d><td>Andalucía</td><td>654.888</td><td>433.295</td><td>66,2 %</td></tr></table></div>
+
+<h2>4. El trabajo se concentra más que la gente</h2>
+<p>En unos 850 km² (851 según nuestro cálculo) hay más puestos de trabajo en sociedades y entidades que vecinos de 16 a 64 años. Reúnen el 37 % del empleo que se conoce y el 4 % de la población. Dicho de otra forma: la mitad de la población vive en 410 km², y la mitad del empleo cabe en menos de 300: 199 si se cuenta solo el empleo conocido, 286 si el que está oculto se reparte por igual entre los km² donde lo hay. Aunque todo el oculto estuviera fuera de ellos, serían 291. La cuenta no incluye los locales que el IECA no pudo ubicar.</p>
+<figure><img src="puestos.png" alt="Mapa de los 851 km² con más puestos de trabajo que vecinos de 16 a 64 años: centros de las capitales, polígonos y zonas industriales, sobre todo en torno a Sevilla, Granada, Málaga, Córdoba, Huelva y las bahías de Cádiz y Algeciras."></figure>
+
+<h2>5. La mayoría de las fábricas grandes está en polígonos; la de las pequeñas, no</h2>
+<p>De 16.293 fábricas y talleres (industria manufacturera), el 40,1 % está dentro de un polígono u otro espacio productivo. Depende mucho del tamaño: el 36 % de los que tienen menos de 10 asalariados y el 70 % de los que tienen 100 o más. A partir de 10 asalariados, el 56 % está dentro; si el total es bajo es porque ocho de cada diez tienen menos de 10. Contando todos los sectores, está en polígono el 15,7 % de los establecimientos. Sevilla es la provincia con más fábricas y talleres en polígono (47,3 %) y Granada la que menos (27,6 %).</p>
+<figure><img src="poligonos.png" alt="Barras: porcentaje de establecimientos manufactureros dentro de un polígono según asalariados. Menos de 10, 36 %; de 10 a 19, 51 %; de 20 a 49, 58 %; de 50 a 99, 63 %; de 100 a 249, 70 %; 250 o más, 70 %."></figure>
+<div class="tw"><table><tr><th>Tamaño</th><th>Fábricas y talleres</th><th>En polígono</th><th>Todos los sectores, en polígono</th></tr><tr><td>Menos de 10</td><td>13.068</td><td>36,2 %</td><td>14,6 %</td></tr><tr><td>De 10 a 19</td><td>1.618</td><td>51,1 %</td><td>23,1 %</td></tr><tr><td>De 20 a 49</td><td>1.042</td><td>58,3 %</td><td>21,9 %</td></tr><tr><td>De 50 a 99</td><td>349</td><td>63,0 %</td><td>21,8 %</td></tr><tr><td>De 100 a 249</td><td>172</td><td>70,3 %</td><td>25,3 %</td></tr><tr><td>250 o más</td><td>44</td><td>70,5 %</td><td>28,0 %</td></tr><tr class=d><td>Total</td><td>16.293</td><td>40,1 %</td><td>15,7 %</td></tr></table></div><div class="tw"><table><tr><th>Provincia</th><th>Fábricas y talleres</th><th>En polígono</th></tr><tr><td>Almería</td><td>1.150</td><td>34,6 %</td></tr><tr><td>Cádiz</td><td>1.778</td><td>43,6 %</td></tr><tr><td>Córdoba</td><td>2.514</td><td>37,9 %</td></tr><tr><td>Granada</td><td>1.705</td><td>27,6 %</td></tr><tr><td>Huelva</td><td>826</td><td>37,9 %</td></tr><tr><td>Jaén</td><td>1.711</td><td>38,2 %</td></tr><tr><td>Málaga</td><td>2.406</td><td>40,9 %</td></tr><tr><td>Sevilla</td><td>4.203</td><td>47,3 %</td></tr></table></div><div class="tw"><table><tr><th>Sector</th><th>% de sus establecimientos en polígono</th></tr><tr><td>Industria, energía, agua y gestión de residuos</td><td>36,7 %</td></tr><tr><td>Transporte y almacenamiento</td><td>25,8 %</td></tr><tr><td>Comercio</td><td>25,5 %</td></tr><tr><td>Información y comunicaciones</td><td>19,6 %</td></tr><tr><td>Construcción</td><td>14,8 %</td></tr><tr><td>Actividades inmobiliarias, profesionales, auxiliares, artísticas y otros servicios</td><td>11,3 %</td></tr><tr><td>Hostelería</td><td>5,2 %</td></tr><tr><td>Banca y seguros</td><td>4,8 %</td></tr><tr><td>Agricultura, ganadería, silvicultura y pesca</td><td>4,3 %</td></tr><tr><td>Administración pública, educación y sanidad</td><td>3,9 %</td></tr></table></div>
+
+<h2>6. Queda sitio en los polígonos terminados</h2>
+<p>Los polígonos que el IECA clasifica como consolidados tienen 2.678 hectáreas de solares, el 17,0 % de su suelo. Sevilla suma más (729 ha) y Córdoba tiene la mayor proporción (20,5 %). Un solar sin construir no está necesariamente en venta: puede ser una reserva de la empresa vecina, tener dueño sin intención de vender o necesitar obras. Contando también los polígonos a medio hacer o solo planificados, los solares son cerca del 25 % del suelo.</p>
+<figure><img src="solares.png" alt="Barras: hectáreas de solares en polígonos consolidados. Sevilla 729, Cádiz 462, Córdoba 357, Huelva 270, Almería 259, Jaén 219, Málaga 206 y Granada 176."></figure>
+<div class="tw"><table><tr><th>Provincia</th><th>Solares en polígonos terminados (ha)</th><th>% del suelo de esos polígonos</th></tr><tr><td>Almería</td><td>259,3</td><td>19,1 %</td></tr><tr><td>Cádiz</td><td>462,4</td><td>17,9 %</td></tr><tr><td>Córdoba</td><td>357,0</td><td>20,5 %</td></tr><tr><td>Granada</td><td>175,7</td><td>15,2 %</td></tr><tr><td>Huelva</td><td>269,6</td><td>13,0 %</td></tr><tr><td>Jaén</td><td>219,1</td><td>18,5 %</td></tr><tr><td>Málaga</td><td>205,9</td><td>14,8 %</td></tr><tr><td>Sevilla</td><td>728,9</td><td>17,0 %</td></tr><tr class=d><td>Andalucía</td><td>2.677,9</td><td>17,0 %</td></tr></table></div>
+
+<h2>7. La hostelería no llega a uno de cada diez locales, ni en la costa</h2>
+<p>En los municipios de costa, la hostelería es el 9,7 % de los establecimientos y la industria, el 4,0 %. En el interior es al revés: 6,6 % y 8,7 %. La mayor distancia está en el grupo de inmobiliarias, servicios profesionales y otros: 33,9 % en la costa y 27,8 % en el interior. Aquí «industria» incluye también energía, agua y residuos.</p>
+<figure><img src="costa_interior.png" alt="Puntos: peso de cada sector en costa e interior. Inmobiliarias, profesionales y otros, 33,9 y 27,8 %; hostelería, 9,7 y 6,6; industria, 4,0 y 8,7; agricultura, 3,4 y 5,4; construcción, 11,4 y 9,9; comercio, 22,0 y 23,5."></figure>
+<div class="tw"><table><tr><th>Sector</th><th>Costa</th><th>Interior</th></tr><tr><td>Inmobiliarias, profesionales y otros servicios</td><td>33,9 %</td><td>27,8 %</td></tr><tr><td>Comercio</td><td>22,0 %</td><td>23,5 %</td></tr><tr><td>Construcción</td><td>11,4 %</td><td>9,9 %</td></tr><tr><td>Hostelería</td><td>9,7 %</td><td>6,6 %</td></tr><tr><td>Administración, educación y sanidad</td><td>7,4 %</td><td>9,3 %</td></tr><tr><td>Industria</td><td>4,0 %</td><td>8,7 %</td></tr><tr><td>Agricultura</td><td>3,4 %</td><td>5,4 %</td></tr><tr><td>Transporte y almacenamiento</td><td>3,4 %</td><td>3,7 %</td></tr><tr><td>Banca y seguros</td><td>2,6 %</td><td>3,1 %</td></tr><tr><td>Información y comunicaciones</td><td>2,1 %</td><td>2,0 %</td></tr></table></div>
+
+<h2>8. Casi todos son pequeños, y casi uno de cada cuatro grandes es público</h2>
+<p>El 86,2 % de los establecimientos tiene menos de 10 asalariados (aquí entran también los que no tienen ninguno). Con 50 o más hay 6.666, el 2,3 %. De esos grandes, 2.489 (37 %) son de administración, educación, sanidad y servicios sociales. Unos 1.640 son públicos, casi uno de cada cuatro locales grandes. Es un mínimo aproximado, porque no cuenta empresas públicas de otros sectores, como transporte, agua o puertos. Por ramas: toda la administración, el 71 % de los de educación y el 32 % de los de sanidad y servicios sociales. El IECA no da este reparto: lo hemos estimado por el nombre del titular («consejería», «ayuntamiento», «universidad»…).</p>
+<figure><img src="grandes.png" alt="Barras: locales con 50 o más asalariados. Administración, colegios y sanidad públicos, unos 1.640; inmobiliarias, profesionales y otros servicios, 1.181; comercio, 973; colegios, sanidad y sociales no públicos, unos 850; industria, 696; resto, 1.327."></figure>
+<div class="tw"><table><tr><th>Tamaño</th><th>Establecimientos</th><th>% del total</th></tr><tr><td>Menos de 10</td><td>248.332</td><td>86,2 %</td></tr><tr><td>De 10 a 19</td><td>20.210</td><td>7,0 %</td></tr><tr><td>De 20 a 49</td><td>12.890</td><td>4,5 %</td></tr><tr><td>De 50 a 99</td><td>4.208</td><td>1,5 %</td></tr><tr><td>De 100 a 249</td><td>1.791</td><td>0,6 %</td></tr><tr><td>250 o más</td><td>667</td><td>0,2 %</td></tr></table></div><div class="tw"><table><tr><th>Sector</th><th>Con 50 asalariados o más</th><th>% de los de su sector</th></tr><tr><td>Administración, educación y sanidad</td><td>2.489</td><td>10,1 %</td></tr><tr><td>Inmobiliarias, profesionales y otros servicios</td><td>1.181</td><td>1,4 %</td></tr><tr><td>Comercio</td><td>973</td><td>1,5 %</td></tr><tr><td>Industria</td><td>696</td><td>3,5 %</td></tr><tr><td>Construcción</td><td>292</td><td>1,0 %</td></tr><tr><td>Transporte y almacenamiento</td><td>278</td><td>2,7 %</td></tr><tr><td>Hostelería</td><td>270</td><td>1,2 %</td></tr><tr><td>Información y comunicaciones</td><td>230</td><td>3,9 %</td></tr><tr><td>Agricultura</td><td>207</td><td>1,6 %</td></tr><tr><td>Banca y seguros</td><td>50</td><td>0,6 %</td></tr></table></div>
+
+<h2>9. Jaén: casi tres de cada cuatro empresas que suma son de olivar</h2>
+<p>Aquí se cuentan empresas, no establecimientos, y sí entran los autónomos: el 96,5 % de las que suma Jaén son de personas físicas (5.459 de 5.657). La provincia pasa de 48.735 empresas en 2023 a 54.392 en 2025, un 11,6 % más, la segunda subida tras Málaga (13,2 %). Pero el 73 % de las que suma son de olivar, que pasan de 13.879 a 18.019. Sin ellas, la subida es del 4,4 %, la menor de las ocho provincias.</p>
+<figure><img src="jaen.png" alt="Líneas: empresas con actividad en Jaén. Olivar: 19.196 en 2021, 19.567 en 2022, 13.879 en 2023, 16.246 en 2024 y 18.019 en 2025. Resto: 35.143, 35.406, 34.856, 35.878 y 36.373. Desde 2023 cambia la definición."></figure>
+<div class="tw"><table><tr><th>Provincia</th><th>Empresas 2023</th><th>Empresas 2025</th><th>Variación</th><th>De olivar 2023</th><th>De olivar 2025</th><th>Variación sin olivar</th></tr><tr><td>Almería</td><td>64.658</td><td>68.779</td><td>6,4 %</td><td>133</td><td>137</td><td>6,4 %</td></tr><tr><td>Cádiz</td><td>65.929</td><td>71.392</td><td>8,3 %</td><td>276</td><td>286</td><td>8,3 %</td></tr><tr><td>Córdoba</td><td>57.990</td><td>61.756</td><td>6,5 %</td><td>6.884</td><td>8.051</td><td>5,1 %</td></tr><tr><td>Granada</td><td>68.516</td><td>74.424</td><td>8,6 %</td><td>3.292</td><td>4.056</td><td>7,9 %</td></tr><tr><td>Huelva</td><td>29.330</td><td>31.243</td><td>6,5 %</td><td>136</td><td>132</td><td>6,6 %</td></tr><tr class=d><td>Jaén</td><td>48.735</td><td>54.392</td><td>11,6 %</td><td>13.879</td><td>18.019</td><td>4,4 %</td></tr><tr><td>Málaga</td><td>135.887</td><td>153.864</td><td>13,2 %</td><td>1.939</td><td>2.108</td><td>13,3 %</td></tr><tr><td>Sevilla</td><td>127.935</td><td>139.038</td><td>8,7 %</td><td>2.826</td><td>2.910</td><td>8,8 %</td></tr><tr class=d><td>Andalucía</td><td>598.980</td><td>654.888</td><td>9,3 %</td><td>29.365</td><td>35.699</td><td>8,7 %</td></tr></table></div>
+<p>No se puede comparar 2023 con 2022: desde ese año el Directorio solo cuenta la «empresa económicamente activa», según un reglamento europeo. Con ese cambio, las empresas de olivar de Jaén bajan un 29 % de un año a otro. El mismo hundimiento y la misma recuperación se ven en Córdoba y Granada. Los datos no dicen por qué suben después: puede influir la cosecha, porque para contar como activa una empresa necesita ventas, producción, asalariados o inversión. ¿Y si no hubiera cambiado el método? No se puede saber con exactitud. Si el olivar se hubiera mantenido estable, o al ritmo de 2021-2022, y el resto hubiera crecido lo que creció, estimamos que Jaén habría subido entre un 2,8 % y un 4,2 % de 2023 a 2025. Encaja con sus autónomos afiliados a la Seguridad Social, que apenas cambian: 41.130 en diciembre de 2022 y 41.087 en diciembre de 2024.</p>
+<p>La Demografía empresarial del IECA, que cuenta nacimientos y muertes de empresas, muestra lo mismo por otra vía. En 2023 Jaén tuvo la tasa de nacimientos más alta de Andalucía: 6.483 sobre 58.357 empresas, un 11,1 %. Pero 3.357 de esos nacimientos, el 52 %, fueron de olivar. Sin él, la tasa baja al 8,0 % y Jaén pasa de primera a penúltima, solo por delante de Córdoba (7,5 %). El año anterior ocurrió al revés: de las 7.824 empresas que murieron en Jaén en 2022, 4.049 eran de olivar. Ese año coincide con el cambio de definición, así que una parte de esas muertes puede ser un cambio de recuento y no cierres reales.</p>
+
+<h2>10. Crece sobre todo donde ya había algo</h2>
+<p>Entre enero de 2023 y enero de 2024 el recuento pasa de 281.263 a 288.098 establecimientos, un 2,4 % más. El 93 % del aumento está en km² que ya tenían alguno. Pero no crece solo el centro: en los 287 km² con más establecimientos en 2023 el aumento es del 1,9 %, y en el resto, del 3,0 %.</p>
+<div class="tw"><table><tr><th>Provincia</th><th>Establecimientos, 1/1/2023</th><th>1/1/2024</th><th>Variación</th></tr><tr><td>Almería</td><td>25.095</td><td>25.911</td><td>3,3 %</td></tr><tr><td>Cádiz</td><td>31.681</td><td>32.615</td><td>2,9 %</td></tr><tr><td>Córdoba</td><td>26.499</td><td>27.190</td><td>2,6 %</td></tr><tr><td>Granada</td><td>28.862</td><td>29.282</td><td>1,5 %</td></tr><tr><td>Huelva</td><td>14.718</td><td>15.199</td><td>3,3 %</td></tr><tr><td>Jaén</td><td>16.948</td><td>17.305</td><td>2,1 %</td></tr><tr><td>Málaga</td><td>67.898</td><td>69.796</td><td>2,8 %</td></tr><tr><td>Sevilla</td><td>69.484</td><td>70.800</td><td>1,9 %</td></tr><tr class=d><td>Andalucía</td><td>281.263</td><td>288.098</td><td>2,4 %</td></tr></table></div>
+<p class="src">No son aperturas ni cierres (esos los publica la Demografía empresarial del IECA): es la diferencia entre dos recuentos, y una parte puede deberse a que en 2024 se situaron mejor las direcciones.</p>
+
+<h2>Cautelas</h2>
+<ul>
+<li><b>Sin autónomos (apartados 1, 2, 4, 5, 7, 8 y 10).</b> La malla del IECA recoge establecimientos de personas jurídicas: sociedades, cooperativas, asociaciones, administraciones. Un bar o un taller a nombre de una persona no aparece. Donde pesan más los autónomos, como en muchos pueblos, el mapa enseña menos de lo que hay.</li>
+<li><b>No están todos.</b> El IECA consigue situar en el mapa el 86,5 % de esos establecimientos. Los que faltan pueden no repartirse por igual.</li>
+<li><b>Fechas distintas.</b> Los establecimientos son de enero de 2024 y los polígonos y solares, de la edición de diciembre de 2026.</li>
+<li><b>Polígono.</b> Incluye todos los espacios productivos del inventario del IECA (polígonos, parques empresariales, tecnológicos y logísticos), en cualquier estado. Un establecimiento está dentro si su punto cae en el perímetro; los que quedan justo al borde pueden estar mal asignados.</li>
+<li><b>Empleo oculto.</b> En las celdas de 250 m con 1, 2 o 3 establecimientos el empleo no se publica, por secreto estadístico. Es el 14,4 % del empleo. Por eso hablamos de «empleo que se conoce». También se ocultan edades en parte de la malla de población; las hemos repartido según el municipio. En el caso más desfavorable, los km² con más puestos que vecinos serían 838 en lugar de 851.</li>
+<li><b>Puestos y vecinos.</b> Comparar ambos en un mismo km² indica dónde se concentra el trabajo, no cuánta gente se desplaza. El empleo puede figurar en la sede aunque se trabaje en otro sitio.</li>
+<li><b>Km² sin locales.</b> Significa que no aparece ninguno geolocalizado. Puede haber autónomos o locales que el IECA no pudo ubicar.</li>
+<li><b>Distancia.</b> Se mide en línea recta entre los centros de las cuadrículas, no por carretera.</li>
+<li><b>Costa.</b> Son los 62 municipios con litoral, enteros; los otros 723 son interior.</li>
+</ul>
+
+<h2>Glosario</h2>
+<dl class="glos">
+<dt>Establecimiento</dt><dd>Cada local o lugar donde una empresa o entidad desarrolla su actividad. Una empresa puede tener varios.</dd>
+<dt>Sociedades y entidades (personas jurídicas)</dt><dd>Todo lo que no es una persona a título individual: sociedades limitadas y anónimas, cooperativas, asociaciones, fundaciones y administraciones.</dd>
+<dt>Empresa económicamente activa</dt><dd>La que tuvo actividad real en el periodo de referencia. Es la definición que usa el Directorio desde 2023.</dd>
+<dt>Fábricas y talleres</dt><dd>Industria manufacturera: divisiones 10 a 33 de la clasificación de actividades (CNAE). No incluye energía, agua ni residuos. En las cifras por sector, «industria» sí los incluye.</dd>
+<dt>Olivar</dt><dd>Empresas cuya actividad principal es el «cultivo de frutos oleaginosos» (CNAE 0126), que en Andalucía es sobre todo olivar. No incluye almazaras.</dd>
+<dt>Polígono consolidado</dt><dd>Categoría del inventario de espacios productivos del IECA para los ya desarrollados. Las otras son «en consolidación», «trazado» y «planificado».</dd>
+<dt>Solar</dt><dd>Parcela sin construir, según el Catastro.</dd>
+<dt>Hectárea</dt><dd>10.000 m², algo más que un campo de fútbol.</dd>
+<dt>Cuadrícula de 1 km</dt><dd>Cada cuadrado del mapa mide 1 km de lado (1 km²).</dd>
+</dl>
+
+<h2>Cómo se ha hecho</h2>
+<p class="src">Establecimientos: IECA, Directorio de empresas y establecimientos con actividad económica en Andalucía, distribución espacial en malla de 250 m y capa de puntos, a 1/1/2023 y 1/1/2024 (servicio WFS gridestab; nota del IECA del 16/03/2026). La malla se ha agregado a cuadrículas de 1 km. Población: IECA, malla de población de 1 km. Polígonos y solares: IECA, Espacios productivos de Andalucía (ESPAND), edición del 18/12/2026; solares = superficie sin construir de las parcelas catastrales de los polígonos consolidados. Empresas por provincia y actividad: IECA, Directorio, consulta 22419 del banco de datos BADEA; por forma jurídica y municipio, consulta 253; datos definitivos a 1/1/2025 publicados el 18/12/2026. Nacimientos y muertes: IECA, Demografía empresarial de Andalucía, consultas 50576, 50579 y 50581, publicada el 23/12/2026. Elaboración propia.</p>
+<p class="src">Atlas Andaluz (@AtlasAndaluz) · observatorio no oficial. No representa al IECA ni a ninguna administración.</p>
+<p class="src"><a href="../">← Todas las notas de Atlas Andaluz</a></p></main>
+<script src="datos.js"></script>
+<script>(()=>{
+const D=DATOS,cv=document.getElementById('cv'),cx=cv.getContext('2d'),ficha=document.getElementById('ficha');
+const W=5190,H=3000,CORTES=[1,2,5,10,50,200],COL=['#EBCDB9','#C9E7E0','#8FCFC1','#4FAE9F','#2A8A87','#1B6B7A','#0D3B49'],ETQ=['ninguno, con vecinos','1','2-4','5-9','10-49','50-199','200 o más'];
+const col=v=>COL[CORTES.filter(c=>v>=c).length];
+const fn=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const pl=(v,a,b)=>fn(v)+' '+(v===1?a:b);
+document.getElementById('ley').innerHTML=COL.map((c,i)=>`<span><i style="background:${c}"></i>${ETQ[i]}</span>`).join('');
+const nombres=Object.keys(D.resumen).sort((a,b)=>a.localeCompare(b,'es'));
+document.getElementById('lista-mun').innerHTML=nombres.map(m=>`<option value="${m}">`).join('');
+const idx=new Map();D.celdas.forEach((c,i)=>{const k=Math.floor(c[0]/10)+','+Math.floor(c[1]/10);(idx.get(k)||idx.set(k,[]).get(k)).push(i)});
+let V={x:0,y:0,w:W,h:H},s=1,ox=0,oy=0,base=null,sel=-1,mun=null,dpr=1;
+const P=(x,y)=>[ox+(x-V.x)*s,oy+(V.y+V.h-y)*s];
+const anillos=(b,fn)=>{for(const k in D.provincias)for(const ring of D.provincias[k]){b.beginPath();ring.forEach(([x,y],i)=>{const[p,q]=P(x,y);i?b.lineTo(p,q):b.moveTo(p,q)});b.closePath();fn()}};
+function dibuja(){
+ const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;
+ s=Math.min(cv.width/V.w,cv.height/V.h);ox=(cv.width-V.w*s)/2;oy=(cv.height-V.h*s)/2;
+ base=document.createElement('canvas');base.width=cv.width;base.height=cv.height;const b=base.getContext('2d');
+ b.fillStyle='#F7F8F9';b.fillRect(0,0,base.width,base.height);
+ anillos(b,()=>{b.fillStyle='#E3E9EC';b.fill()});
+ const t=Math.max(1,10*s),g=t>6?Math.max(.5,t*.06):0;
+ for(const c of D.celdas){const[p,q]=P(c[0],c[1]);if(p<-t||q<-t||p>cv.width+t||q>cv.height+t)continue;b.fillStyle=col(c[2]);b.fillRect(p-t/2+g/2,q-t/2+g/2,t-g,t-g)}
+ b.strokeStyle='rgba(74,96,109,.55)';b.lineWidth=Math.max(.6,dpr*.7);anillos(b,()=>b.stroke());
+ b.font=`600 ${Math.round(11.5*dpr)}px Inter,system-ui,sans-serif`;b.textAlign='center';b.lineJoin='round';
+ for(const[n,[x,y]]of Object.entries(D.capitales)){const[p,q]=P(x,y);b.fillStyle='#0D2430';b.beginPath();b.arc(p,q,2.4*dpr,0,7);b.fill();const yy=n==='Cádiz'?q+16*dpr:q-7*dpr;b.lineWidth=3*dpr;b.strokeStyle='#F7F8F9';b.strokeText(n,p,yy);b.fillText(n,p,yy)}
+ pinta();
+}
+function pinta(){
+ cx.drawImage(base,0,0);const t=Math.max(1,10*s);
+ if(mun!=null){cx.strokeStyle='#E5A93B';cx.lineWidth=Math.max(1.2,t*.14);D.celdas.forEach(c=>{const n=D.municipios[c[4]]||'';if(n.split(' / ').includes(mun)){const[p,q]=P(c[0],c[1]);cx.strokeRect(p-t/2,q-t/2,t,t)}})}
+ if(sel>=0){const c=D.celdas[sel],[p,q]=P(c[0],c[1]),z=Math.max(t+4*dpr,10*dpr);cx.lineWidth=2.5*dpr;cx.strokeStyle='#E5A93B';cx.strokeRect(p-z/2,q-z/2,z,z);cx.lineWidth=1*dpr;cx.strokeStyle='#0D2430';cx.strokeRect(p-z/2-2*dpr,q-z/2-2*dpr,z+4*dpr,z+4*dpr)}
+}
+const aDatos=(ev)=>{const r=cv.getBoundingClientRect();return[V.x+((ev.clientX-r.left)*dpr-ox)/s,V.y+V.h-((ev.clientY-r.top)*dpr-oy)/s]};
+function busca(ev){
+ const[x,y]=aDatos(ev),rad=Math.max(8,(ev.pointerType==='mouse'?6:14)*dpr/s);
+ let best=-1,bd=rad*rad;const gx=Math.floor(x/10),gy=Math.floor(y/10),n=Math.ceil(rad/10);
+ for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)for(const k of idx.get((gx+i)+','+(gy+j))||[]){const c=D.celdas[k],d=(c[0]-x)**2+(c[1]-y)**2;if(d<bd){bd=d;best=k}}
+ return best;
+}
+function muestra(i){
+ sel=i;pinta();if(i<0)return;const c=D.celdas[i],n=D.municipios[c[4]]||'—',m=n.split(' / ')[0],R=D.resumen[m];
+ const pr=R?D.provnom[R[3]]:'';
+ const em=c[2]===0?'':c[6]?(c[3]?`<br>Puestos de trabajo: al menos <b>${fn(c[3])}</b> <small>(el resto está oculto por secreto estadístico)</small>`:'<br>Puestos de trabajo: <small>ocultos por secreto estadístico</small>'):`<br>Puestos de trabajo: <b>${fn(c[3])}</b>`;
+ ficha.innerHTML=`<b>${n}</b>${pr?' · '+pr:''}<br>En este km²: <b>${c[2]?pl(c[2],'establecimiento','establecimientos'):'ningún establecimiento'}</b> de sociedades${em}<br><small>${c[5]?pl(c[5],'vecino','vecinos'):'Sin vecinos en la malla de población'}</small>`;
+}
+function zoom(fac,cxD,cyD){const w=Math.min(W,Math.max(250,V.w*fac)),h=w*H/W;cxD=cxD??V.x+V.w/2;cyD=cyD??V.y+V.h/2;V={x:Math.min(W-w,Math.max(0,cxD-w/2)),y:Math.min(H-h,Math.max(0,cyD-h/2)),w,h};cv.style.touchAction=V.w<W?'none':'pan-y';dibuja()}
+// arrastrar para mover (solo con zoom), tocar o pasar el ratón para ver la ficha
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,v:{...V},mov:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+ if(drag&&V.w<W){const dx=(e.clientX-drag.x)*dpr/s,dy=(e.clientY-drag.y)*dpr/s;if(Math.abs(dx)+Math.abs(dy)>3/s*dpr)drag.mov=true;
+  if(drag.mov){V.x=Math.min(W-V.w,Math.max(0,drag.v.x-dx));V.y=Math.min(H-V.h,Math.max(0,drag.v.y+dy));dibuja();return}}
+ if(e.pointerType==='mouse'&&!drag)muestra(busca(e))});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.mov)muestra(busca(e));drag=null});
+cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=aDatos(e);zoom(e.deltaY>0?1.25:0.8,x,y)},{passive:false});
+cv.addEventListener('dblclick',e=>{const[x,y]=aDatos(e);zoom(0.5,x,y)});
+document.getElementById('z-mas').onclick=()=>zoom(0.5,sel>=0?D.celdas[sel][0]:undefined,sel>=0?D.celdas[sel][1]:undefined);
+document.getElementById('z-menos').onclick=()=>zoom(2);
+document.getElementById('z-todo').onclick=()=>{V={x:0,y:0,w:W,h:H};cv.style.touchAction='pan-y';dibuja()};
+document.getElementById('busca').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase(),k=nombres.find(m=>m.toLowerCase()===v);mun=k||null;sel=-1;
+ if(k){const cs=D.celdas.filter(c=>(D.municipios[c[4]]||'').split(' / ').includes(k));const xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);let w=Math.max(400,(x1-x0)*1.6,(y1-y0)*1.6*W/H);w=Math.min(W,w);
+  V.w=w;V.h=w*H/W;zoom(1,(x0+x1)/2,(y0+y1)/2);
+  const R=D.resumen[k];ficha.innerHTML=`<b>${k}</b> · ${D.provnom[R[3]]}<br><b>${R[0]?pl(R[0],'establecimiento','establecimientos'):'Ningún establecimiento'}</b> de sociedades en el municipio`+(R[0]?`: ${fn(R[1])} en polígonos, ${fn(R[4])} de industria, ${fn(R[2])} de hostelería y ${fn(R[5])} con 50 asalariados o más`:'')+(R[6]?`<br>Empresas con actividad (2025): ${fn(R[6]+R[7])}, de ellas <b>${fn(R[6])}</b> de personas físicas y ${fn(R[7])} de sociedades y otras entidades`:'')+(R[8]!=null?`<br>Afiliados que trabajan allí (dic. 2025): ${fn(R[9])}, de ellos <b>${fn(R[8])}</b> autónomos`:'')+'<br><small>Sus km², con borde ámbar. Toca uno para ver su dato.</small>'}else pinta()});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(dibuja,150)});dibuja();
+})();
+</script>
+</body></html>
